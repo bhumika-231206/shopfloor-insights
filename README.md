@@ -10,7 +10,7 @@ An independent, dependency-free, local-first engineering workspace for manufactu
 
 **New in v1.2:** Map arbitrary CSV column headers to the documented test schema, preview the first row and validate before importing. Capture a baseline and compare another observation window with percentage-point deltas and JSON export. All data stays on the device. Native XLSX import and persistent history are not included; export Excel to CSV.
 
-[Knowledge center](https://faresnov.com/knowledge) · [Live impact](https://faresnov.com/impact) · [Security policy](SECURITY.md)
+[Knowledge center](https://faresnov.com/knowledge-center) · [Live impact](https://faresnov.com/impact) · [Security policy](SECURITY.md)
 
 For quick individual calculations, see the **[free Engineering Toolbox](https://faresnov.com/tools/)**: OEE, FPY, takt, process capability, bottleneck modeling and more.
 
