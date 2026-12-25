@@ -10,3 +10,5 @@ repository-code: "https://github.com/faresnov/shopfloor-insights"
 url: "https://faresnov.com/open-source/shopfloor-app"
 license: MIT
 version: "1.1.0"
+doi: "10.5281/zenodo.25621963"
+date-released: 2026-12-25

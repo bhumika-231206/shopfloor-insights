@@ -12,6 +12,10 @@ For quick individual calculations, see the **[free Engineering Toolbox](https://
 
 ## Cite this software
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621963.svg)](https://doi.org/10.5281/zenodo.25621963)
+
+Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25621963](https://doi.org/10.5281/zenodo.25621963).
+
 Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). [ORCID: 0009-0005-3147-0691](https://orcid.org/0009-0005-3147-0691). Cite the exact version and repository URL in reproducible work.
 
 ## Four engineering workspaces
