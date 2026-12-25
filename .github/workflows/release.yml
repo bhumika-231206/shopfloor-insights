@@ -57,5 +57,6 @@ jobs:
           fi
           flags=()
           if [[ "$tag" == *-* ]]; then flags+=(--prerelease --latest=false); fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}" dist/shopfloor-insights.html dist/shopfloor-insights-windows.zip
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}" dist/shopfloor-insights.html dist/shopfloor-insights-windows.zip dist/shopfloor-example.xlsx dist/case-drift.csv dist/case-rework.csv dist/case-capacity.csv
+
 

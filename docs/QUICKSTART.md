@@ -1,12 +1,12 @@
-# Shopfloor Insights v1.2 — quick start
+# Shopfloor Insights v1.3 — quick start
 
 ## Open the app
 
 1. Visit https://faresnov.com/open-source/shopfloor-app or download `shopfloor-insights.html` from the GitHub release and open it locally in a modern browser. No account or external dependency is necessary. External navigation links require internet access.
 2. Windows users may optionally extract the release ZIP and open `Launch.cmd`. `Install.cmd` copies the static app, documentation and examples to `%LOCALAPPDATA%\Faresnov\Shopfloor Insights` and creates a Start menu shortcut. No administrative access is requested. Review scripts before running them; use the HTML directly if policy blocks scripts. `Uninstall.cmd` removes the app's named files and shortcut, not your reports. Installation is optional; the package is not a signed native executable.
-3. The four workspaces are independent. On launch, the dashboard loads fictional samples; replace each applicable sample with approved data before reporting it. Files are processed in memory and are not transmitted by the app. Export before closing, as sessions are not saved automatically.
+3. The workspaces for test analytics, SPC and OEE use independent datasets. On launch, the dashboard loads fictional samples; replace each applicable sample with approved data before reporting it. Files are processed in memory and are not transmitted by the app. Raw files stay in memory. Explicitly save aggregate historical captures if you want local browser persistence; export JSON backups.
 
-## Test analytics and traceability (CSV)
+## Test analytics and traceability (CSV / XLSX)
 
 Use `examples/demo.csv` or download a header template. Required columns: `attempt_id,timestamp,line,variant,unit_id,outcome,fault`. Use unique attempt IDs and globally unique unit IDs; `PASS` or `FAIL`; valid ISO timestamps with offsets. A failed test without a fault is classified UNCLASSIFIED. Invalid rows and duplicate attempt IDs are excluded and counted. The first valid duplicate is retained; fix source records instead of treating the cleaning result as authoritative.
 
@@ -49,6 +49,12 @@ After importing or loading the fictional measurement sample, select **Export SPC
 
 ## Import wizard and comparison (v1.2)
 
-Open **Map columns from another CSV format**, choose a UTF-8 comma-delimited CSV, and inspect the first row. Assign each required semantic field to a unique source column. The wizard preserves quoted fields, refuses ragged rows or ambiguous headers, and passes mapped records through the same existing validator. Export spreadsheets to CSV first; XLSX is not parsed directly. No timestamp or outcome guessing is performed.
+Open **Map columns · CSV or Excel (.xlsx)**, choose a UTF-8 comma-delimited CSV or a supported .xlsx workbook and worksheet, and inspect the first row. Assign each required semantic field to a unique source column. The wizard preserves quoted fields, refuses ragged rows or ambiguous headers, and passes mapped records through the same existing validator. XLSX uses stored text, numbers and available formula caches without evaluating formulas. Use text for IDs with leading zeros. Opt in to treating numeric timestamp cells as Excel serials in UTC, including the workbook's 1900/1904 date system. ISO text timestamps require offsets. Legacy .xls, .xlsm, encrypted, malformed and oversized files are unsupported. No timestamp or outcome guessing is performed.
 
 After filtering a nonempty view, click **Capture baseline**, then adjust the filter or import another data file. Click **Compare current view** to show count differences and percentage-point changes. Use **Export comparison JSON** for a reproducible record of both scopes. Baseline data stays in memory; refreshing clears it. Compare similar populations and definitions and independently validate the data. This is descriptive, not a causal test.
+
+## v1.3 advanced workflows
+
+- [Advanced analytics guide](ADVANCED_ANALYTICS.md): use Excel selection, historical captures, anomaly screening, report builder and exports.
+- [Industrial case studies](CASE_STUDIES.md): reproduce three fictional benchmarks. Use **Load case** in the application or download the case CSV from the release.
+

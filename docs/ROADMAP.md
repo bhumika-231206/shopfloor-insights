@@ -22,5 +22,11 @@ Not planned: machine-control instructions, cloud upload of production records, a
 - Baseline comparison with scope and JSON export.
 - Secure contribution guidelines and public knowledge center.
 
+## v1.3 — delivered
+- Bounded native XLSX parsing and worksheet mapping, UTC historical period trends and explicit local aggregate captures.
+- Fixed pooled-baseline p-chart screening with variable sample sizes, expected-count guards and exportable classifications.
+- Custom selectable report sections, standalone HTML/JSON and browser PDF, three fictional reproducible cases.
+
 ## Next candidates (not shipped)
-- Native XLSX ingestion, configurable dashboard layouts, persistent local history with explicit privacy controls, validated anomaly detection, and signed Windows installer. Prioritize based on engineer feedback and test coverage.
+- Saved import profiles, additional Excel compatibility fixtures, date/timezone policy, longitudinal history merge with explicit deduplication, persistent secure raw-data database (only if needed and authorized), signed native installer, advanced validated SPC models, accessibility and performance audits. Prioritize engineer feedback.
+

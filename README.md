@@ -1,4 +1,4 @@
-# Shopfloor Insights v1.2
+# Shopfloor Insights v1.3
 
 **Manufacturing intelligence, without the cloud.**
 
@@ -8,7 +8,7 @@ An independent, dependency-free, local-first engineering workspace for manufactu
 
 **[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** · [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Quick start](docs/QUICKSTART.md) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
-**New in v1.2:** Map arbitrary CSV column headers to the documented test schema, preview the first row and validate before importing. Capture a baseline and compare another observation window with percentage-point deltas and JSON export. All data stays on the device. Native XLSX import and persistent history are not included; export Excel to CSV.
+**New in v1.3:** Native `.xlsx` worksheet selection and mapping; UTC daily/weekly/monthly trends; opt-in aggregate history archive; transparent variable-denominator p-chart screening; custom HTML/JSON/print reports; and three reproducible fictional industrial case studies. [Advanced guide](docs/ADVANCED_ANALYTICS.md) · [Case studies](docs/CASE_STUDIES.md).
 
 [Knowledge center](https://faresnov.com/knowledge-center) · [Live impact](https://faresnov.com/impact) · [Security policy](SECURITY.md)
 
@@ -16,22 +16,26 @@ For quick individual calculations, see the **[free Engineering Toolbox](https://
 
 ## Cite this software
 
+For v1.3.0 use the exact [release tag](https://github.com/faresnov/shopfloor-insights/releases/tag/v1.3.0) and CITATION.cff until the version-specific DOI is verified. The DOI below is for the previously archived release.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25622776.svg)](https://doi.org/10.5281/zenodo.25622776)
 
-**Current version:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.2.0) [Computer software]. Zenodo. [10.5281/zenodo.25622776](https://doi.org/10.5281/zenodo.25622776).
+**Archived v1.2.0:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.2.0) [Computer software]. Zenodo. [10.5281/zenodo.25622776](https://doi.org/10.5281/zenodo.25622776).
 
 Previously archived version: Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25621963](https://doi.org/10.5281/zenodo.25621963).
 
 Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). [ORCID: 0009-0005-3147-0691](https://orcid.org/0009-0005-3147-0691). Cite the exact version and repository URL in reproducible work.
 
-## Four engineering workspaces
+## Engineering workspaces
 
 | Workspace | What you can do | Input |
 | --- | --- | --- |
-| Test analytics | FPY, latest-pass yield, retests, hourly and shift activity, fault Pareto, invalid and duplicate records | Test attempt CSV |
+| Test analytics | FPY, latest-pass yield, retests, hourly and shift activity, fault Pareto, invalid and duplicate records | Test attempt CSV / XLSX (mapped) |
 | Unit traceability | Find full imported attempt history for an exact unit and see first/latest recorded outcomes | Test attempt CSV |
 | Statistical process control | I-MR charts, estimated 3σ limits and single-point crossings on continuous measurements | Ordered measurement CSV |
 | OEE and downtime | Availability, performance, quality, OEE, effective cycle time, throughput, loss reasons | Production period totals + optional loss CSV |
+| Historical analytics | Period trends, opt-in aggregate snapshots, fixed baseline failure-rate signals | Filtered test import or saved capture |
+| Report builder and cases | Select sections and create HTML/JSON/PDF via print; reproduce synthetic quality drift, retest and capacity scenarios | Current analyses or synthetic examples |
 
 Browser print / Save as PDF, per-module JSON, SPC point-level CSV (limits and crossing flags), and spreadsheet-safe grouped test CSV help document results. Each workspace loads clearly identified fictional examples initially; they are independent, not one real process.
 
@@ -39,7 +43,7 @@ Browser print / Save as PDF, per-module JSON, SPC point-level CSV (limits and cr
 
 1. **[Standalone offline HTML](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-insights.html)**: open directly in a current Chrome, Edge or Firefox browser. No Python/Node required.
 2. **[Windows offline ZIP](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-insights-windows.zip)**: extract the entire archive and run Launch.cmd or optionally Install.cmd to install the local HTML and create a Start menu shortcut. Use Uninstall.cmd to remove the specifically installed files. No admin privileges or background service; unsigned scripts may be restricted by IT policy. This is not a native executable.
-3. Explore the fictional inputs (included in source and Windows ZIP): [test attempts](examples/demo.csv), [SPC measurements](examples/measurements.csv), [downtime reasons](examples/downtime.csv), [OEE example](examples/oee-input.json).
+3. Download [example Excel workbook](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-example.xlsx) or the [synthetic quality-drift CSV](https://github.com/faresnov/shopfloor-insights/releases/latest/download/case-drift.csv). Explore the fictional inputs (included in source and Windows ZIP): [test attempts](examples/demo.csv), [SPC measurements](examples/measurements.csv), [downtime reasons](examples/downtime.csv), [OEE example](examples/oee-input.json).
 
 ## Reproducible workflows
 
@@ -60,7 +64,7 @@ python -m unittest discover -s tests
 
 ## Develop and verify
 
-Node.js 20+; no npm dependencies.
+Node.js 22+; no npm dependencies. XLSX parsing requires modern browser DecompressionStream support.
 
 ```sh
 node --test web/*.test.mjs
@@ -78,4 +82,5 @@ Use only records you are authorized to process. Test-window FPY is not lifetime 
 Part of **[Faresnov Engineering](https://faresnov.com/engineering)** — related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
 
 [Release history](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues) · MIT · Developed by [Fares Al-Shubeilat](https://faresnov.com/).
+
 

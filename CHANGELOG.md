@@ -1,11 +1,19 @@
+# Changelog
+
+## v1.3.0 — 2026-12-25
+
+- Native local .xlsx ZIP/OOXML worksheet import with explicit UTC date-serial conversion, bounded decompression, checksum validation and no formula evaluation.
+- Daily/weekly/monthly UTC historical period trends, opt-in aggregate capture persistence, bounded JSON archive import/export.
+- Fixed pooled baseline variable-denominator p-chart screening, explicit unscored states, signal CSV and visual trend.
+- Custom selectable aggregate HTML/JSON/print reports, three interactive fictional case studies, downloadable XLSX sample and case CSVs.
+- Eleven new JavaScript tests (28 total); offline HTML and expanded Windows ZIP. Browser storage may be unavailable in file mode; native signed installer and raw-data longitudinal database are not included.
+
 ## v1.2.0 — 2026-12-25
 
 - Column mapping and preview for CSV imports; reject ambiguous headers and ragged rows.
 - In-memory baseline comparison; record scope and export deltas.
 - Three new importer/comparison tests; security and documentation updates.
 - Native Excel ingestion, persistent storage, signed installer and automated anomaly models remain roadmap items.
-
-# Changelog
 
 ## v1.1.0 — 2026-12-25
 
@@ -44,4 +52,5 @@ See [tutorial and technical reference](docs/ENGINEERING_GUIDE.md). All included 
 ## Initial source publication
 
 Original independently written portfolio source and demonstration fixtures.
+
 
