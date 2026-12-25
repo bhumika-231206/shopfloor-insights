@@ -1,0 +1,12 @@
+{
+  "attempts": 4,
+  "unique_units": 3,
+  "passed": 2,
+  "failed": 2,
+  "attempt_pass_pct": 50,
+  "first_pass_units": 1,
+  "first_pass_pct": 33.33,
+  "latest_pass_units": 2,
+  "latest_pass_pct": 66.67,
+  "retested_units": 1
+}

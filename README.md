@@ -6,6 +6,8 @@
 
 ## Start here
 
+**New to Shopfloor Insights?** [Start a free guided pilot](https://faresnov.com/software/shopfloor-pilot) using a fictional four-attempt fixture, expected results and a local evaluation scorecard. No account or telemetry. [Pilot guide](docs/PILOT_GUIDE.md) · [Share optional feedback](https://github.com/faresnov/shopfloor-insights/issues/new?template=pilot_feedback.yml).
+
 [Product overview and worked example](https://faresnov.com/software/shopfloor-insights) · [Versioned release v1.3.1](https://github.com/faresnov/shopfloor-insights/releases/tag/v1.3.1) · [Technical guide](docs/QUICKSTART.md) · [Launch free workspace](https://faresnov.com/open-source/shopfloor-app)
 
 **Documented fictional example:** Fictional units: **3** · Test attempts: **4** · First-pass yield: **33.33%** · Latest-pass yield: **66.67%**.
@@ -100,4 +102,4 @@ Use only records you are authorized to process. Test-window FPY is not lifetime 
 
 Part of **[Faresnov Engineering](https://faresnov.com/engineering)** — related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
 
-[Release history](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues) · MIT · Developed by [Fares Al-Shubeilat](https://faresnov.com/).
+[Release history](CHANGELOG.md) · [Pilot feedback](https://github.com/faresnov/shopfloor-insights/issues/new?template=pilot_feedback.yml) · [Issues](https://github.com/faresnov/shopfloor-insights/issues) · MIT · Developed by [Fares Al-Shubeilat](https://faresnov.com/).

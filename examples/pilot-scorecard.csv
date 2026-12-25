@@ -1,0 +1,13 @@
+field,local_entry,notes
+software_version,,Exact version from release or CLI
+platform,,Browser offline HTML or Python CLI
+fictional_attempts,,Expected 4
+fictional_distinct_units,,Expected 3
+fictional_fpy_percent,,Expected 33.33
+fictional_latest_pass_percent,,Expected 66.67
+fictional_reproduction_matches,,Yes No or Not attempted
+workflow_fit,,Local assessment only
+clarity_of_instructions,,Local assessment only
+issue_or_feature_needed,,Use invented examples if sharing
+next_step,,Keep real production information private
+optional_feedback_submitted,,Yes or No
