@@ -1,4 +1,4 @@
-# Shopfloor Insights v1.3
+# Shopfloor Insights v1.3.1
 
 **Manufacturing intelligence, without the cloud.**
 
@@ -8,7 +8,9 @@ An independent, dependency-free, local-first engineering workspace for manufactu
 
 **[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** · [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Quick start](docs/QUICKSTART.md) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
-**New in v1.3:** Native `.xlsx` worksheet selection and mapping; UTC daily/weekly/monthly trends; opt-in aggregate history archive; transparent variable-denominator p-chart screening; custom HTML/JSON/print reports; and three reproducible fictional industrial case studies. [Advanced guide](docs/ADVANCED_ANALYTICS.md) · [Case studies](docs/CASE_STUDIES.md).
+**v1.3.1 maintenance update:** Corrects undefined OEE factors in generated reports, adds regression coverage and improves keyboard navigation in the offline dashboard.
+
+**Introduced in v1.3:** Native `.xlsx` worksheet selection and mapping; UTC daily/weekly/monthly trends; opt-in aggregate history archive; transparent variable-denominator p-chart screening; custom HTML/JSON/print reports; and three reproducible fictional industrial case studies. [Advanced guide](docs/ADVANCED_ANALYTICS.md) · [Case studies](docs/CASE_STUDIES.md).
 
 [Knowledge center](https://faresnov.com/knowledge-center) · [Live impact](https://faresnov.com/impact) · [Security policy](SECURITY.md)
 
@@ -16,9 +18,9 @@ For quick individual calculations, see the **[free Engineering Toolbox](https://
 
 ## Cite this software
 
-**Current version:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.0) [Computer software]. Zenodo. [10.5281/zenodo.25623737](https://doi.org/10.5281/zenodo.25623737).
+**Current version:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.1) [Computer software]. [Version-specific GitHub release](https://github.com/faresnov/shopfloor-insights/releases/tag/v1.3.1). Use this exact tag and CITATION.cff until a new version-specific archive is verified.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623737.svg)](https://doi.org/10.5281/zenodo.25623737)
+**Archived v1.3.0:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.0) [Computer software]. Zenodo. [10.5281/zenodo.25623737](https://doi.org/10.5281/zenodo.25623737).
 
 **Archived v1.2.0:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.2.0) [Computer software]. Zenodo. [10.5281/zenodo.25622776](https://doi.org/10.5281/zenodo.25622776).
 

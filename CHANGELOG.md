@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1 — 2026-12-25
+
+- Corrected OEE report formatting: unavailable performance or quality factors are shown as an em dash, rather than falsely displayed as 0%. Measured zero remains 0.00%.
+- Added a regression test for stopped production, zero-output running time and a normal productive period.
+- Added an offline keyboard-accessible skip-to-content link and synchronized all export and report version identifiers.
+- Retains the v1.3.0 Excel/CSV, history, anomaly screening and custom report functionality. No change to OEE calculation formulas or data schemas.
+
 ## v1.3.0 — 2026-12-25
 
 - Native local .xlsx ZIP/OOXML worksheet import with explicit UTC date-serial conversion, bounded decompression, checksum validation and no formula evaluation.

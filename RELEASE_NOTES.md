@@ -1,13 +1,14 @@
-# Shopfloor Insights v1.3.0
+# Shopfloor Insights v1.3.1
 
-This release adds five major workflows to the local-first manufacturing analytics suite.
+Maintenance release for the local-first manufacturing analytics suite.
 
-- **Excel:** native .xlsx worksheet selection, header mapping, cached-value reader, explicit Excel-date serial conversion in UTC (1900/1904), bounded decompression and CRC validation. No macro/formula execution.
-- **Historical analytics:** UTC daily, weekly (Monday), monthly observed-period trends; opt-in saved aggregate captures, local archive export/import.
-- **Anomaly review:** fixed pooled baseline p-chart-style three-sigma limits at each sample size, explicit minimum expected-count checks and unscored classification. Not automated acceptance or AI prediction.
-- **Custom reports:** selectable KPI, fault, trend/signal, SPC and OEE sections; aggregate preview; standalone HTML/JSON; print or browser Save as PDF.
-- **Industrial cases:** three deterministic fictional examples: quality drift, battery-test retests, equipment availability/measurement review. XLSX and CSV fixtures included in release assets.
+## Fixed
+- Custom engineering reports distinguish unavailable OEE performance and quality from measured zero. Zero runtime / zero output no longer yields a misleading 0% for an undefined factor.
+- Keyboard users can skip directly to the main workspace in hosted and offline builds.
+- Version identifiers in report HTML, JSON exports, dashboard branding and citation metadata now identify v1.3.1.
 
-28 JavaScript tests cover the existing modules and new XLSX, history, p-chart and report functions. Python CLI test analytics remain unchanged. Offline HTML and an optional Windows launcher ZIP are provided, with checksums inside the ZIP.
+## Verification
+- A new regression test covers no-runtime, no-output and productive periods. The release pipeline runs the JavaScript and Python test suites, builds standalone HTML and packages the Windows offline launcher.
+- Includes the fictional XLSX and three case-study CSV fixtures; no employer data or production measurements.
 
-See docs/ADVANCED_ANALYTICS.md and docs/CASE_STUDIES.md. No employer data is used. Excel import supports conventional .xlsx only, not legacy .xls, .xlsm, encrypted workbooks, formula execution or Excel formatting as data. Saved history is aggregate and browser-local, not a raw production database. Validate suitability before engineering decisions. Version-specific Zenodo archive: [10.5281/zenodo.25623737](https://doi.org/10.5281/zenodo.25623737).
+Existing Excel/CSV import, traceability, SPC, OEE, historical trends, anomaly review and custom reports are retained. Always validate source data, scope and statistical assumptions; not equipment control or product-release software.

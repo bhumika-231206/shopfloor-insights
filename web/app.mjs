@@ -22,7 +22,7 @@ function download(name,content,type){const url=URL.createObjectURL(new Blob([con
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>25*1024*1024)throw Error('File exceeds 25 MB. Split into smaller observation windows.');if(/\.xlsx$/i.test(f.name)){ $('map-wizard').open=true;await selectMappedFile(f); }else if(/\.csv$/i.test(f.name)){ingest(await f.text(),f.name);}else throw Error('Choose a CSV or .xlsx workbook. Legacy .xls and macro-enabled .xlsm are not supported.');}catch(err){message('Unable to read file: '+err.message,true);}finally{e.target.value='';}});
 $('sample').onclick=()=>ingest(sampleCSV,'Synthetic sample');
 $('template').onclick=()=>download('shopfloor-template.csv',FIELDS.join(',')+'\n','text/csv;charset=utf-8');
-$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.3.0',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
+$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.3.1',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
 $('csv').onclick=()=>{if(summary)download('shopfloor-groups.csv',groupCSV(summary),'text/csv;charset=utf-8');};
 for(const id of ['line','variant','from','to','start'])$(id).addEventListener('change',render);
 $('reset').onclick=()=>{for(const id of ['line','variant','from','to'])$(id).value='';$('start').value='7';render();};
@@ -82,7 +82,7 @@ bindInput('spc-file',ingestSPC,'spc-status');bindInput('loss-file',ingestLosses,
 $('spc-sample').onclick=()=>ingestSPC(measurementSample,'Fictional cycle-time sample (seconds)');
 $('spc-template').onclick=()=>download('shopfloor-measurements-template.csv','sequence,value\n','text/csv;charset=utf-8');
 $('spc-csv').onclick=()=>{if(spcResult)download('shopfloor-spc.csv',spcCSV(spcResult),'text/csv');};
-$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.3.0',source:spcSource,...spcResult},null,2),'application/json');};
+$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.3.1',source:spcSource,...spcResult},null,2),'application/json');};
 $('loss-sample').onclick=()=>ingestLosses(lossSample,'Fictional downtime reasons');
 $('loss-template').onclick=()=>download('shopfloor-loss-template.csv','reason,minutes\n','text/csv;charset=utf-8');
 function invalidateOEE(){oeeResult=null;$('oee-metrics').replaceChildren();setModuleStatus('oee-status','Inputs changed. Calculate to refresh.');}
@@ -98,7 +98,7 @@ function runOEE(){
 $('oee-calc').onclick=()=>{if(!oeeSource)oeeSource='User-supplied production inputs';runOEE();};
 $('oee-sample').onclick=()=>{for(const [k,v] of Object.entries({planned:480,downtime:60,ideal:30,total:760,good:740}))$('oee-'+k).value=v;oeeSource='Fictional production period';runOEE();};
 $('loss-use').onclick=()=>{if(!lossResult){setModuleStatus('loss-status','Load a loss CSV first.',true);return;}$('oee-downtime').value=lossResult.total;oeeSource='Production inputs with downtime from '+lossSource;invalidateOEE();};
-$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.3.0',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
+$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.3.1',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
 $('print').onclick=()=>{document.body.classList.remove('report-only');window.print();};
 $('spc-sample').click();$('oee-sample').click();$('loss-sample').click();
 
@@ -119,7 +119,7 @@ function resetComparison(){comparisonResult=null;$('compare-table').replaceChild
 $('capture-baseline').onclick=()=>{if(!summary||!summary.attempts){$('compare-status').textContent='No valid attempts in this view.';return;}baseline=comparisonSnapshot();resetComparison();$('compare-status').textContent='Baseline captured: '+baseline.scope;};
 $('compare-now').onclick=()=>{resetComparison();if(!baseline||!summary||!summary.attempts){$('compare-status').textContent='Capture a nonempty baseline and select a nonempty current view.';return;}const current=comparisonSnapshot();comparisonResult={baselineScope:baseline.scope,currentScope:current.scope,metrics:comparison(baseline.summary,current.summary)};const t=node('table'),head=node('thead'),hr=node('tr');for(const h of ['Metric','Baseline','Current','Change'])hr.append(node('th',h));head.append(hr);t.append(head);const body=node('tbody');for(const x of comparisonResult.metrics){const row=node('tr'),percentage=x.key.endsWith('_pct');for(const value of [x.key.replaceAll('_',' '),x.baseline??'—',x.current??'—',x.delta==null?'—':(x.delta>0?'+':'')+x.delta+(percentage?' pp':'')])row.append(node('td',String(value)));body.append(row);}t.append(body);$('compare-table').append(t);$('compare-status').textContent='Baseline: '+baseline.scope+' | Current: '+current.scope;$('export-comparison').disabled=false;};
 $('clear-baseline').onclick=()=>{baseline=null;resetComparison();$('compare-status').textContent='Baseline cleared.';};
-$('export-comparison').onclick=()=>{if(comparisonResult)download('shopfloor-comparison.json',JSON.stringify({version:'1.3.0',...comparisonResult},null,2),'application/json');};
+$('export-comparison').onclick=()=>{if(comparisonResult)download('shopfloor-comparison.json',JSON.stringify({version:'1.3.1',...comparisonResult},null,2),'application/json');};
 
 const histKey='faresnov.shopfloor.history.v1';
 let captures=[],activeTrend=null,activeReport=null;
