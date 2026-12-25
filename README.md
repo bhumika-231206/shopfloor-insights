@@ -8,6 +8,12 @@ An independent, dependency-free, local-first engineering workspace for manufactu
 
 **[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** · [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Quick start](docs/QUICKSTART.md) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
+For quick individual calculations, see the **[free Engineering Toolbox](https://faresnov.com/tools/)**: OEE, FPY, takt, process capability, bottleneck modeling and more.
+
+## Cite this software
+
+Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). Cite the exact version and repository URL in reproducible work.
+
 ## Four engineering workspaces
 
 | Workspace | What you can do | Input |
