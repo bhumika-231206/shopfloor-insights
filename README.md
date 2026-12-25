@@ -50,6 +50,7 @@ Open `dist/shopfloor-insights.html` directly in your browser. The build embeds C
 
 ## Documentation and support
 - [Engineering tutorial, metrics and limitations](docs/ENGINEERING_GUIDE.md)
+- [Worked example: first-pass yield vs. attempt pass rate](https://faresnov.com/journal-first-pass-yield) · [download the fictional CSV](https://faresnov.com/open-source/yield-tutorial-sample.csv)
 - [Roadmap and contribution opportunities](docs/ROADMAP.md)
 - [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues)
 
