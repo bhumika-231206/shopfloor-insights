@@ -4,10 +4,10 @@ Dependency-free manufacturing test analytics for engineers and reproducible rese
 
 ## Install
 
-Python 3.10+. After this distribution is published to PyPI:
+Python 3.10+. [Verified release 1.3.1.post1 on PyPI](https://pypi.org/project/shopfloor-insights/1.3.1.post1/):
 
 ```sh
-python -m pip install shopfloor-insights
+python -m pip install shopfloor-insights==1.3.1.post1
 shopfloor-insights --version
 shopfloor-insights generate sample.csv --count 240 --seed 42
 shopfloor-insights analyze sample.csv --day-start 7 --report report.html --output summary.json

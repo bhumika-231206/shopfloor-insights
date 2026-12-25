@@ -15,3 +15,7 @@ This is a production publisher. Confirm the name is available and the account ow
 Before upload, run the **Publish Python CLI to PyPI** workflow with publish=false for a build-only verification. Review tests, twine check, wheel and source archive. Then run it once with publish=true from main. The action requests short-lived PyPI credentials using OIDC. The upload is immutable; do not attempt to reuse the package version. Verify the public PyPI page and install the exact version in a clean environment after publishing.
 
 Scope: package 1.3.1.post1 is a packaging post-release of the v1.3.1 CSV CLI. It is not the browser, Excel, SPC or OEE dashboard. The browser DOI and GitHub release remain v1.3.1. Update package-specific docs and citation provenance only after publication succeeds.
+
+## Verified first publication
+
+On 2026-12-25, [1.3.1.post1](https://pypi.org/project/shopfloor-insights/1.3.1.post1/) was published using [successful GitHub Actions run 51809633501](https://github.com/faresnov/shopfloor-insights/actions/runs/51809633501). Both release files have provenance metadata. The PyPI project maintainer is faresnov; the browser release and archive are unchanged.

@@ -1,10 +1,10 @@
 # Changelog
 
-## Python CLI packaging 1.3.1.post1 (prepared; separate from browser v1.3.1)
+## Python CLI packaging 1.3.1.post1 — 2026-12-25 (separate from browser v1.3.1)
 
 - Added a packaging metadata file, isolated installable module, console entry point, and `--version` while preserving the original `python shopfloor.py` command and analytics functions.
 - Added deterministic generated performance data and an independently reasoned fixture checked by both engines.
-- Built the manual GitHub OIDC publishing workflow and wheel smoke tests. PyPI publication is verified separately; the browser/Windows release and its archived DOI are unchanged.
+- Built the manual GitHub OIDC publishing workflow and wheel smoke tests. Published to [PyPI](https://pypi.org/project/shopfloor-insights/1.3.1.post1/) on 2026-12-25 using Trusted Publishing with verified provenance; the browser/Windows release and its archived DOI are unchanged.
 
 ## v1.3.1 — 2026-12-25
 

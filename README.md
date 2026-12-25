@@ -2,7 +2,7 @@
 
 **Manufacturing intelligence, without the cloud.**
 
-[![Release](https://img.shields.io/github/v/release/faresnov/shopfloor-insights)](https://github.com/faresnov/shopfloor-insights/releases/latest) [![Tests](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml) [![MIT](https://img.shields.io/badge/license-MIT-176b5b)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/faresnov/shopfloor-insights)](https://github.com/faresnov/shopfloor-insights/releases/latest) [![Tests](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/shopfloor-insights)](https://pypi.org/project/shopfloor-insights/1.3.1.post1/) [![MIT](https://img.shields.io/badge/license-MIT-176b5b)](LICENSE)
 
 ## Start here
 
@@ -68,15 +68,18 @@ Browser print / Save as PDF, per-module JSON, SPC point-level CSV (limits and cr
 
 ## Python CLI (test analytics only)
 
-**Python package preparation:** Installable `shopfloor-insights` distribution 1.3.1.post1 is a packaging post-release; production PyPI availability is not claimed yet. [Python distribution guide](docs/PYPI.md) · [Trusted Publishing checklist](docs/PUBLISH_PYPI.md). For reproducible datasets, use the [independent benchmark fixtures](benchmarks/README.md).
+**Published Python package:** [`shopfloor-insights` 1.3.1.post1](https://pypi.org/project/shopfloor-insights/1.3.1.post1/) is available on PyPI with verified provenance. [Python distribution guide](docs/PYPI.md) · [Trusted Publishing checklist](docs/PUBLISH_PYPI.md). For reproducible datasets, use the [independent benchmark fixtures](benchmarks/README.md).
 
 Python 3.10+, standard library only. The browser-specific SPC, OEE and unit history interfaces are implemented in JavaScript; the original Python CLI keeps the test analytics contract.
 
 ```sh
-python shopfloor.py generate sample.csv --count 240
-python shopfloor.py analyze sample.csv --day-start 7 --report report.html --output summary.json
-python -m unittest discover -s tests
+python -m pip install shopfloor-insights==1.3.1.post1
+shopfloor-insights --version
+shopfloor-insights generate sample.csv --count 240
+shopfloor-insights analyze sample.csv --day-start 7 --report report.html --output summary.json
 ```
+
+[Full documentation portal](https://faresnov.com/software/shopfloor-insights-docs) · [Reproducible benchmark data](https://faresnov.com/software/shopfloor-benchmarks). For source checkout use `python shopfloor.py`.
 
 ## Develop and verify
 

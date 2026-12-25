@@ -18,7 +18,7 @@ Run both engines against the same fixtures:
 python -m unittest discover -s tests
 node --test web/*.test.mjs
 python shopfloor.py analyze benchmarks/ground-truth.csv --report report.html --output summary.json
-``
+```
 
 ## Deterministic throughput dataset
 
@@ -27,7 +27,7 @@ The generator creates a CSV from a closed-form rule: row i uses unit floor(i/2),
 ```sh
 python benchmarks/run_benchmark.py --count 100000 --csv sample-100k.csv --json benchmark-python.json
 node scripts/benchmark.mjs 100000
-``
+```
 
 The existing JavaScript benchmark uses the same generator rule, but builds the CSV in memory. Compare parse and summarize only, not file I/O or complete browser rendering. Python timings include opening and reading the file; report local OS and runtime, input bytes, count and timings. They are machine-specific and not guaranteed latency. CSV files can be produced at 10k, 100k or 300k attempts; keep them local as needed. Use the fixture and expected results to check correctness before comparing performance.
 
