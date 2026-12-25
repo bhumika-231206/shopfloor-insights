@@ -18,7 +18,9 @@ For quick individual calculations, see the **[free Engineering Toolbox](https://
 
 ## Cite this software
 
-**Current version:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.1) [Computer software]. [Version-specific GitHub release](https://github.com/faresnov/shopfloor-insights/releases/tag/v1.3.1). Use this exact tag and CITATION.cff until a new version-specific archive is verified.
+**Current version:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.1) [Computer software]. Zenodo. [10.5281/zenodo.25633464](https://doi.org/10.5281/zenodo.25633464).
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25633464.svg)](https://doi.org/10.5281/zenodo.25633464)
 
 **Archived v1.3.0:** Al-Shubeilat, F. (2026). *Shopfloor Insights* (v1.3.0) [Computer software]. Zenodo. [10.5281/zenodo.25623737](https://doi.org/10.5281/zenodo.25623737).
 

@@ -12,3 +12,5 @@ Maintenance release for the local-first manufacturing analytics suite.
 - Includes the fictional XLSX and three case-study CSV fixtures; no employer data or production measurements.
 
 Existing Excel/CSV import, traceability, SPC, OEE, historical trends, anomaly review and custom reports are retained. Always validate source data, scope and statistical assumptions; not equipment control or product-release software.
+
+Version-specific archive: [10.5281/zenodo.25633464](https://doi.org/10.5281/zenodo.25633464).
