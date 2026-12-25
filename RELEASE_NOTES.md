@@ -1,7 +1,8 @@
-# Shopfloor Insights v1.1.0
+# Shopfloor Insights v1.2.0
 
-- SPC CSV export: one spreadsheet-ready row per measurement, exact I-MR calculated limits, flags, and blank first moving range.
-- Versioned exports and ORCID author link.
-- Offline HTML and Windows ZIP packages; use fictional sample data to reproduce results.
+- Map CSV headers from alternate formats with preview and explicit validation. Excel files must be exported as CSV first.
+- Capture in-tab baseline and compare filtered unit/attempt KPIs. Export comparison JSON including both scopes and percentage-point deltas.
+- Add importer and comparison tests; retain synthetic sample, four engineering workspaces, offline HTML and Windows launcher ZIP.
+- Add project security policy and knowledge/impact links. No private data upload or external analytics in offline file.
 
-No employer data is included. Calculated limits are not specifications. MIT licensed; cite the version in reproducible work.
+Version-specific DOI is pending archiving; cite the exact GitHub tag until it is issued.

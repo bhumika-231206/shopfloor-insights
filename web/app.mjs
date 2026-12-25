@@ -1,5 +1,6 @@
 import {FIELDS,parseCSV,summarize,groupCSV} from './analytics.mjs';
 import {parseMeasurements,imr,parseLosses,calculateOEE,unitHistory,spcCSV} from './engineering.mjs';
+import {inspectImport,mappedCSV,comparison} from './importer.mjs';
 const sampleCSV=/* SAMPLE_CSV */ '';
 const $=id=>document.getElementById(id);
 const node=(tag,content,cls)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=content;if(cls)n.className=cls;return n;};
@@ -17,7 +18,7 @@ function download(name,content,type){const url=URL.createObjectURL(new Blob([con
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1024*1024){message('CSV exceeds 25 MB. Split into smaller observation windows.',true);return;}try{ingest(await f.text(),f.name);}catch(err){message('Unable to read CSV: '+err.message,true);}e.target.value='';});
 $('sample').onclick=()=>ingest(sampleCSV,'Synthetic sample');
 $('template').onclick=()=>download('shopfloor-template.csv',FIELDS.join(',')+'\n','text/csv;charset=utf-8');
-$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.1.0',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
+$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.2.0',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
 $('csv').onclick=()=>{if(summary)download('shopfloor-groups.csv',groupCSV(summary),'text/csv;charset=utf-8');};
 for(const id of ['line','variant','from','to','start'])$(id).addEventListener('change',render);
 $('reset').onclick=()=>{for(const id of ['line','variant','from','to'])$(id).value='';$('start').value='7';render();};
@@ -77,7 +78,7 @@ bindInput('spc-file',ingestSPC,'spc-status');bindInput('loss-file',ingestLosses,
 $('spc-sample').onclick=()=>ingestSPC(measurementSample,'Fictional cycle-time sample (seconds)');
 $('spc-template').onclick=()=>download('shopfloor-measurements-template.csv','sequence,value\n','text/csv;charset=utf-8');
 $('spc-csv').onclick=()=>{if(spcResult)download('shopfloor-spc.csv',spcCSV(spcResult),'text/csv');};
-$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.1.0',source:spcSource,...spcResult},null,2),'application/json');};
+$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.2.0',source:spcSource,...spcResult},null,2),'application/json');};
 $('loss-sample').onclick=()=>ingestLosses(lossSample,'Fictional downtime reasons');
 $('loss-template').onclick=()=>download('shopfloor-loss-template.csv','reason,minutes\n','text/csv;charset=utf-8');
 function invalidateOEE(){oeeResult=null;$('oee-metrics').replaceChildren();setModuleStatus('oee-status','Inputs changed. Calculate to refresh.');}
@@ -93,7 +94,19 @@ function runOEE(){
 $('oee-calc').onclick=()=>{if(!oeeSource)oeeSource='User-supplied production inputs';runOEE();};
 $('oee-sample').onclick=()=>{for(const [k,v] of Object.entries({planned:480,downtime:60,ideal:30,total:760,good:740}))$('oee-'+k).value=v;oeeSource='Fictional production period';runOEE();};
 $('loss-use').onclick=()=>{if(!lossResult){setModuleStatus('loss-status','Load a loss CSV first.',true);return;}$('oee-downtime').value=lossResult.total;oeeSource='Production inputs with downtime from '+lossSource;invalidateOEE();};
-$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.1.0',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
+$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.2.0',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
 $('print').onclick=()=>window.print();
 $('spc-sample').click();$('oee-sample').click();$('loss-sample').click();
+
+
+
+let mappingInput=null,mappingName='',baseline=null,comparisonResult=null;
+$('map-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;mappingInput=null;$('map-fields').replaceChildren();$('map-apply').disabled=true;try{if(f.size>25*1024*1024)throw Error('CSV exceeds 25 MB.');mappingInput=inspectImport(await f.text());mappingName=f.name;for(const field of FIELDS){const label=node('label',field),select=node('select');select.id='map-'+field;const blank=node('option','Choose source column');blank.value='';select.append(blank);mappingInput.header.forEach((h,i)=>{const opt=node('option',h);opt.value=String(i);select.append(opt);});const auto=mappingInput.header.findIndex(h=>h.toLowerCase()===field);if(auto>=0)select.value=String(auto);label.append(select);$('map-fields').append(label);}$('map-preview').textContent=mappingInput.rows.length+' rows · '+mappingInput.header.length+' headers · first row: '+mappingInput.rows[0].map(x=>x.slice(0,80)).join(' | ');$('map-apply').disabled=false;}catch(err){$('map-preview').textContent=err.message;}e.target.value='';};
+$('map-apply').onclick=()=>{if(!mappingInput)return;try{const map=Object.fromEntries(FIELDS.map(k=>[k,$('map-'+k).value===''?-1:Number($('map-'+k).value)]));const r=mappedCSV(mappingInput,map);ingest(r.csv,mappingName+' (mapped)');$('map-preview').textContent=r.valid+' valid attempts; '+r.issues.invalid_row+' invalid rows; '+r.issues.duplicate_attempt_id+' duplicates excluded.';}catch(err){$('map-preview').textContent=err.message+' Previous analysis retained.';}};
+const comparisonSnapshot=()=>({scope:$('scope').textContent,summary:structuredClone(summary)});
+function resetComparison(){comparisonResult=null;$('compare-table').replaceChildren();$('export-comparison').disabled=true;}
+$('capture-baseline').onclick=()=>{if(!summary||!summary.attempts){$('compare-status').textContent='No valid attempts in this view.';return;}baseline=comparisonSnapshot();resetComparison();$('compare-status').textContent='Baseline captured: '+baseline.scope;};
+$('compare-now').onclick=()=>{resetComparison();if(!baseline||!summary||!summary.attempts){$('compare-status').textContent='Capture a nonempty baseline and select a nonempty current view.';return;}const current=comparisonSnapshot();comparisonResult={baselineScope:baseline.scope,currentScope:current.scope,metrics:comparison(baseline.summary,current.summary)};const t=node('table'),head=node('thead'),hr=node('tr');for(const h of ['Metric','Baseline','Current','Change'])hr.append(node('th',h));head.append(hr);t.append(head);const body=node('tbody');for(const x of comparisonResult.metrics){const row=node('tr'),percentage=x.key.endsWith('_pct');for(const value of [x.key.replaceAll('_',' '),x.baseline??'—',x.current??'—',x.delta==null?'—':(x.delta>0?'+':'')+x.delta+(percentage?' pp':'')])row.append(node('td',String(value)));body.append(row);}t.append(body);$('compare-table').append(t);$('compare-status').textContent='Baseline: '+baseline.scope+' | Current: '+current.scope;$('export-comparison').disabled=false;};
+$('clear-baseline').onclick=()=>{baseline=null;resetComparison();$('compare-status').textContent='Baseline cleared.';};
+$('export-comparison').onclick=()=>{if(comparisonResult)download('shopfloor-comparison.json',JSON.stringify({version:'1.2.0',...comparisonResult},null,2),'application/json');};
 

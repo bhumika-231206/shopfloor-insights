@@ -1,4 +1,4 @@
-# Shopfloor Insights v1.0 — quick start
+# Shopfloor Insights v1.2 — quick start
 
 ## Open the app
 
@@ -45,3 +45,10 @@ This independent MIT-licensed analysis tool uses synthetic examples and is not a
 ### SPC spreadsheet export (v1.1.0)
 
 After importing or loading the fictional measurement sample, select **Export SPC CSV**. One row per ordered measurement includes the individuals centerline and limits, crossing flag, adjacent moving range and range limits/flag. The first observation has no prior moving range, so those two cells are blank. Use these values to reproduce the I-MR plot in a spreadsheet; they are not acceptance limits.
+
+
+## Import wizard and comparison (v1.2)
+
+Open **Map columns from another CSV format**, choose a UTF-8 comma-delimited CSV, and inspect the first row. Assign each required semantic field to a unique source column. The wizard preserves quoted fields, refuses ragged rows or ambiguous headers, and passes mapped records through the same existing validator. Export spreadsheets to CSV first; XLSX is not parsed directly. No timestamp or outcome guessing is performed.
+
+After filtering a nonempty view, click **Capture baseline**, then adjust the filter or import another data file. Click **Compare current view** to show count differences and percentage-point changes. Use **Export comparison JSON** for a reproducible record of both scopes. Baseline data stays in memory; refreshing clears it. Compare similar populations and definitions and independently validate the data. This is descriptive, not a causal test.

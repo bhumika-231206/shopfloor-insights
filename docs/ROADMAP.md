@@ -15,3 +15,12 @@
 
 Not planned: machine-control instructions, cloud upload of production records, automatic quality-release decisions. Ideas and small test contributions are welcome through GitHub issues. Use synthetic fixtures only.
 
+
+
+## v1.2 — delivered
+- Mapping alternate CSV headers with explicit validation and preview.
+- Baseline comparison with scope and JSON export.
+- Secure contribution guidelines and public knowledge center.
+
+## Next candidates (not shipped)
+- Native XLSX ingestion, configurable dashboard layouts, persistent local history with explicit privacy controls, validated anomaly detection, and signed Windows installer. Prioritize based on engineer feedback and test coverage.

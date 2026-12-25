@@ -1,3 +1,10 @@
+## v1.2.0 — 2026-12-25
+
+- Column mapping and preview for CSV imports; reject ambiguous headers and ragged rows.
+- In-memory baseline comparison; record scope and export deltas.
+- Three new importer/comparison tests; security and documentation updates.
+- Native Excel ingestion, persistent storage, signed installer and automated anomaly models remain roadmap items.
+
 # Changelog
 
 ## v1.1.0 — 2026-12-25
