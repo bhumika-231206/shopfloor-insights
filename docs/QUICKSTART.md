@@ -1,4 +1,4 @@
-# Shopfloor Insights v1.0 - quick start
+# Shopfloor Insights v1.0 — quick start
 
 ## Open the app
 
@@ -14,7 +14,7 @@ Apply line, variant, UTC dates and day start. Review the group charts, quality c
 
 ## Statistical process control (CSV)
 
-Load `examples/measurements.csv` (fictional cycle time in seconds) or input `sequence,value`. Supply one homogeneous process output in a single unit, in chronological order; positive distinct integer sequence IDs and finite numeric values only. Records are sorted by sequence; gaps in measurement history are your responsibility. All records must be valid. With ordered values x, moving ranges are absolute adjacent differences. Individuals center = mean(x); limits = mean � 2.66 x average moving range. MR center = average moving range; limits = 0 and 3.267 x average moving range. A point strictly outside its calculated limits is flagged. Charts show the last 180 observations; counts and JSON cover every valid observation (max 50,000). Fewer than 20 observations produce a preliminary warning; zero variation collapses limits. Do not treat estimated limits as specification limits, process capability, product approval or proof that a process is under control. Establish a suitable stable baseline and review other patterns independently.
+Load `examples/measurements.csv` (fictional cycle time in seconds) or input `sequence,value`. Supply one homogeneous process output in a single unit, in chronological order; positive distinct integer sequence IDs and finite numeric values only. Records are sorted by sequence; gaps in measurement history are your responsibility. All records must be valid. With ordered values x, moving ranges are absolute adjacent differences. Individuals center = mean(x); limits = mean ± 2.66 × average moving range. MR center = average moving range; limits = 0 and 3.267 × average moving range. A point strictly outside its calculated limits is flagged. Charts show the last 180 observations; counts and JSON cover every valid observation (max 50,000). Fewer than 20 observations produce a preliminary warning; zero variation collapses limits. Do not treat estimated limits as specification limits, process capability, product approval or proof that a process is under control. Establish a suitable stable baseline and review other patterns independently.
 
 ## Overall equipment effectiveness (manual inputs and loss CSV)
 
@@ -22,11 +22,11 @@ Define a single planned production interval and consistent product/ideal cycle, 
 
 | Metric | Formula |
 | --- | --- |
-| Runtime | planned minutes - downtime minutes |
+| Runtime | planned minutes − downtime minutes |
 | Availability | runtime / planned minutes |
-| Performance | ideal cycle seconds x total / runtime seconds |
+| Performance | ideal cycle seconds × total / runtime seconds |
 | Quality | good / total |
-| OEE | ideal seconds x good / planned seconds; equals A x P x Q when denominators are defined |
+| OEE | ideal seconds × good / planned seconds; equals A × P × Q when denominators are defined |
 | Effective cycle time | runtime seconds / total (aggregate, not measured individual cycles) |
 | Throughput | total / planned hours |
 

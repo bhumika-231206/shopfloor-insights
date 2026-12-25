@@ -1,6 +1,6 @@
 # Roadmap
 
-## v1.0 - shipped functionality
+## v1.0 — shipped functionality
 - Local-first CSV test analytics, shift and fault views, unit history.
 - I-MR charts and independently supplied OEE/downtime workflow.
 - JSON, grouped CSV and browser print report; standalone HTML and Windows offline package.

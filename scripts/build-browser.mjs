@@ -5,6 +5,7 @@ const analytics=read('web/analytics.mjs').replace(/^export /gm,'');
 const engineering=read('web/engineering.mjs').replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
 const app=read('web/app.mjs').replace(/^import .*;\r?\n/gm,'').replace("/* SAMPLE_CSV */ ''",JSON.stringify(read('examples/demo.csv')).replace(/</g,'\\u003c'));
 const out=html.replace('/* CSS */',()=>css).replace('/* SCRIPT */',()=>analytics+'\n'+engineering+'\n'+app);
+if(out.includes('\uFFFD'))throw Error('Unexpected replacement character in generated HTML; verify UTF-8 source encoding.');
 mkdirSync(new URL('../dist/',import.meta.url),{recursive:true});
 writeFileSync(new URL('../dist/shopfloor-insights.html',import.meta.url),out);
 console.log('Built self-contained dist/shopfloor-insights.html');

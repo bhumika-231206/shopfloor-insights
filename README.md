@@ -6,7 +6,7 @@
 
 An independent, dependency-free, local-first engineering workspace for manufacturing, quality, controls and process engineers. Use the interactive dashboard, download the standalone HTML, or optionally install the Windows offline package. No backend, account or file upload is needed for analysis.
 
-**[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** � [Releases](https://github.com/faresnov/shopfloor-insights/releases) � [Quick start](docs/QUICKSTART.md) � [Engineering guide](docs/ENGINEERING_GUIDE.md) � [Contribute](CONTRIBUTING.md)
+**[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** · [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Quick start](docs/QUICKSTART.md) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
 ## Four engineering workspaces
 
@@ -14,7 +14,7 @@ An independent, dependency-free, local-first engineering workspace for manufactu
 | --- | --- | --- |
 | Test analytics | FPY, latest-pass yield, retests, hourly and shift activity, fault Pareto, invalid and duplicate records | Test attempt CSV |
 | Unit traceability | Find full imported attempt history for an exact unit and see first/latest recorded outcomes | Test attempt CSV |
-| Statistical process control | I-MR charts, estimated 3� limits and single-point crossings on continuous measurements | Ordered measurement CSV |
+| Statistical process control | I-MR charts, estimated 3σ limits and single-point crossings on continuous measurements | Ordered measurement CSV |
 | OEE and downtime | Availability, performance, quality, OEE, effective cycle time, throughput, loss reasons | Production period totals + optional loss CSV |
 
 Browser print / Save as PDF, per-module JSON and spreadsheet-safe grouped test CSV help document results. Each workspace loads clearly identified fictional examples initially; they are independent, not one real process.
@@ -27,7 +27,7 @@ Browser print / Save as PDF, per-module JSON and spreadsheet-safe grouped test C
 
 ## Reproducible workflows
 
-- [First-pass yield vs. attempt pass rate: worked article](https://faresnov.com/journal-first-pass-yield) � [four-attempt fictional CSV](https://faresnov.com/open-source/yield-tutorial-sample.csv).
+- [First-pass yield vs. attempt pass rate: worked article](https://faresnov.com/journal-first-pass-yield) · [four-attempt fictional CSV](https://faresnov.com/open-source/yield-tutorial-sample.csv).
 - [Full quick start with formulas, sample expected results and limitations](docs/QUICKSTART.md).
 - [Test analytics engineering and input contract](docs/ENGINEERING_GUIDE.md).
 - [Roadmap and contribution opportunities](docs/ROADMAP.md).
@@ -59,7 +59,7 @@ The compiled HTML contains the analytics engine, application and sample records.
 
 Use only records you are authorized to process. Test-window FPY is not lifetime unit history; calculated SPC limits are not specifications; OEE needs separate approved production input and loss data. Independent engineering analysis and learning, not a certified SPC, production-release, process-safety or control system. Never share confidential CSVs, reports or employer data via issues. No employer data or telemetry is included.
 
-Part of **[Faresnov Engineering](https://faresnov.com/engineering)** - related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
+Part of **[Faresnov Engineering](https://faresnov.com/engineering)** — related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
 
-[Release history](CHANGELOG.md) � [Issues](https://github.com/faresnov/shopfloor-insights/issues) � MIT � Developed by [Fares Al-Shubeilat](https://faresnov.com/).
+[Release history](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues) · MIT · Developed by [Fares Al-Shubeilat](https://faresnov.com/).
 

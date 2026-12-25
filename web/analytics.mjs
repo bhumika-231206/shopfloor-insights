@@ -38,7 +38,7 @@ export function parseCSV(text) {
   return {records,issues};
 }
 export function shiftKey(t,start=7){
-  if(!Number.isInteger(start)||start<0||start>23)throw Error('Day start must be 00-23 UTC.');
+  if(!Number.isInteger(start)||start<0||start>23)throw Error('Day start must be 00–23 UTC.');
   const anchor=new Date(t);anchor.setUTCHours(start,0,0,0);
   if(t<+anchor)anchor.setUTCDate(anchor.getUTCDate()-1);
   return anchor.toISOString().slice(0,10)+(t>=+anchor+43200000?' / night':' / day');

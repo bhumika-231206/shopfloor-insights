@@ -32,7 +32,7 @@ CSV fields: attempt_id, timestamp, line, variant, unit_id, outcome, fault. All i
 
 Attempt pass rate = passed attempts / valid attempts. First-pass yield = units whose chronologically first recorded attempt passed / distinct units. Latest-pass yield uses the last recorded attempt. A tie is ordered by attempt_id. Unit identity is the unit_id, assumed globally unique; use a stable composite identifier if serials repeat across stations. Retested units have more than one recorded attempt. These describe the supplied observation window, not lifetime history or OEE. The line/variant breakdown counts attempts, not unique units.
 
-Two 12-hour UTC shifts are anchored to day-start hour (0-23), including overnight boundaries. Hourly bars use one common denominator (largest hourly count). Fault Pareto ranks failure counts and cumulative share; no causal conclusion is implied.
+Two 12-hour UTC shifts are anchored to day-start hour (0–23), including overnight boundaries. Hourly bars use one common denominator (largest hourly count). Fault Pareto ranks failure counts and cumulative share; no causal conclusion is implied.
 
 ## 4. Troubleshooting
 

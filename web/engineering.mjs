@@ -3,13 +3,13 @@ import {parseCSVRows} from './analytics.mjs';
 const decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 function number(value,name){
   const s=String(value).trim(),n=Number(s);
-  if(!decimal.test(s)||!Number.isFinite(n)||Math.abs(n)>1e12)throw Error(name+' must be a finite number within �1e12.');
+  if(!decimal.test(s)||!Number.isFinite(n)||Math.abs(n)>1e12)throw Error(name+' must be a finite number within ±1e12.');
   return n;
 }
 function strictRows(text,fields,max=50000){
   const rows=parseCSVRows(text),head=rows.shift().map(v=>v.trim());
   if(head.length!==fields.length||new Set(head).size!==head.length||fields.some(f=>!head.includes(f)))throw Error('Required columns: '+fields.join(', '));
-  if(!rows.length||rows.length>max)throw Error('Enter 1-'+max.toLocaleString('en-US')+' records.');
+  if(!rows.length||rows.length>max)throw Error('Enter 1–'+max.toLocaleString('en-US')+' records.');
   return rows.map((r,i)=>{if(r.length!==head.length)throw Error('Wrong column count at record '+(i+1));return Object.fromEntries(fields.map(f=>[f,r[head.indexOf(f)].trim()]));});
 }
 export function parseMeasurements(text){
@@ -43,7 +43,7 @@ export function parseLosses(text){
 }
 export function calculateOEE(input){
   const planned=number(input.planned,'Planned production minutes'),downtime=number(input.downtime,'Downtime minutes'),ideal=number(input.ideal,'Ideal cycle seconds'),total=number(input.total,'Total pieces'),good=number(input.good,'Good pieces');
-  if(planned<=0||downtime<0||downtime>planned||ideal<=0||!Number.isSafeInteger(total)||total<0||!Number.isSafeInteger(good)||good<0||good>total)throw Error('Use planned minutes > 0, 0 � downtime � planned, ideal seconds > 0, and whole counts 0 � good � total.');
+  if(planned<=0||downtime<0||downtime>planned||ideal<=0||!Number.isSafeInteger(total)||total<0||!Number.isSafeInteger(good)||good<0||good>total)throw Error('Use planned minutes > 0, 0 ≤ downtime ≤ planned, ideal seconds > 0, and whole counts 0 ≤ good ≤ total.');
   const runtime=planned-downtime;if(runtime===0&&total>0)throw Error('Positive output is inconsistent with zero runtime.');
   const availability=runtime/planned,performance=runtime?ideal*total/(runtime*60):null,quality=total?good/total:null;
   // Direct identity uses the approved good-count numerator, including the zero-output case.
