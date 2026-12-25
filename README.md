@@ -4,6 +4,14 @@
 
 [![Release](https://img.shields.io/github/v/release/faresnov/shopfloor-insights)](https://github.com/faresnov/shopfloor-insights/releases/latest) [![Tests](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml) [![MIT](https://img.shields.io/badge/license-MIT-176b5b)](LICENSE)
 
+## Start here
+
+[Product overview and worked example](https://faresnov.com/software/shopfloor-insights) · [Versioned release v1.3.1](https://github.com/faresnov/shopfloor-insights/releases/tag/v1.3.1) · [Technical guide](docs/QUICKSTART.md) · [Launch free workspace](https://faresnov.com/open-source/shopfloor-app)
+
+**Documented fictional example:** Fictional units: **3** · Test attempts: **4** · First-pass yield: **33.33%** · Latest-pass yield: **66.67%**.
+
+This worked example is the four-attempt tutorial: one of three units first-passes; two of three have a latest passing outcome. Retests stay visible instead of inflating FPY. No production result is claimed.
+
 An independent, dependency-free, local-first engineering workspace for manufacturing, quality, controls and process engineers. Use the interactive dashboard, download the standalone HTML, or optionally install the Windows offline package. No backend, account or file upload is needed for analysis.
 
 **[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** · [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Quick start](docs/QUICKSTART.md) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
@@ -86,5 +94,3 @@ Use only records you are authorized to process. Test-window FPY is not lifetime 
 Part of **[Faresnov Engineering](https://faresnov.com/engineering)** — related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
 
 [Release history](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues) · MIT · Developed by [Fares Al-Shubeilat](https://faresnov.com/).
-
-

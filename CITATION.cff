@@ -7,8 +7,20 @@ authors:
     family-names: Al-Shubeilat
     orcid: "https://orcid.org/0009-0005-3147-0691"
 repository-code: "https://github.com/faresnov/shopfloor-insights"
-url: "https://faresnov.com/open-source/shopfloor-app"
+url: "https://faresnov.com/software/shopfloor-insights"
 license: MIT
 version: "1.3.1"
 date-released: 2026-12-25
 doi: "10.5281/zenodo.25633464"
+keywords:
+  - "dashboard"
+  - "data-analysis"
+  - "industrial-automation"
+  - "javascript"
+  - "local-first"
+  - "manufacturing"
+  - "manufacturing-engineering"
+  - "oee"
+  - "python"
+  - "quality-engineering"
+  - "statistical-process-control"
