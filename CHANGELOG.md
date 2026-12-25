@@ -1,5 +1,11 @@
 # Changelog
 
+## Python CLI packaging 1.3.1.post1 (prepared; separate from browser v1.3.1)
+
+- Added a packaging metadata file, isolated installable module, console entry point, and `--version` while preserving the original `python shopfloor.py` command and analytics functions.
+- Added deterministic generated performance data and an independently reasoned fixture checked by both engines.
+- Built the manual GitHub OIDC publishing workflow and wheel smoke tests. PyPI publication is verified separately; the browser/Windows release and its archived DOI are unchanged.
+
 ## v1.3.1 — 2026-12-25
 
 - Corrected OEE report formatting: unavailable performance or quality factors are shown as an em dash, rather than falsely displayed as 0%. Measured zero remains 0.00%.

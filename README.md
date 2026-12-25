@@ -63,8 +63,12 @@ Browser print / Save as PDF, per-module JSON, SPC point-level CSV (limits and cr
 - [Full quick start with formulas, sample expected results and limitations](docs/QUICKSTART.md).
 - [Test analytics engineering and input contract](docs/ENGINEERING_GUIDE.md).
 - [Roadmap and contribution opportunities](docs/ROADMAP.md).
+- [Reproducibility benchmark suite](benchmarks/README.md) with manually specified expected results and deterministic data generator.
+- [Research software manuscript (working draft)](paper/README.md); not submitted, reviewed or accepted.
 
 ## Python CLI (test analytics only)
+
+**Python package preparation:** Installable `shopfloor-insights` distribution 1.3.1.post1 is a packaging post-release; production PyPI availability is not claimed yet. [Python distribution guide](docs/PYPI.md) · [Trusted Publishing checklist](docs/PUBLISH_PYPI.md). For reproducible datasets, use the [independent benchmark fixtures](benchmarks/README.md).
 
 Python 3.10+, standard library only. The browser-specific SPC, OEE and unit history interfaces are implemented in JavaScript; the original Python CLI keeps the test analytics contract.
 

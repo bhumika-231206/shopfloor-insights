@@ -1,0 +1,76 @@
+{
+  "attempts": 9,
+  "unique_units": 5,
+  "passed": 5,
+  "failed": 4,
+  "attempt_pass_pct": 55.56,
+  "first_pass_units": 3,
+  "first_pass_pct": 60,
+  "latest_pass_units": 4,
+  "latest_pass_pct": 80,
+  "retested_units": 3,
+  "data_quality": {
+    "duplicate_attempt_id": 1,
+    "invalid_row": 1
+  },
+  "by_shift": {
+    "2025-12-31 / night": {
+      "PASS": 0,
+      "FAIL": 1
+    },
+    "2026-01-01 / day": {
+      "PASS": 2,
+      "FAIL": 0
+    },
+    "2026-01-01 / night": {
+      "PASS": 1,
+      "FAIL": 2
+    },
+    "2026-01-02 / day": {
+      "PASS": 2,
+      "FAIL": 1
+    }
+  },
+  "by_line": {
+    "DEMO-A": {
+      "PASS": 3,
+      "FAIL": 2
+    },
+    "DEMO-B": {
+      "PASS": 2,
+      "FAIL": 2
+    }
+  },
+  "by_variant": {
+    "X": {
+      "PASS": 3,
+      "FAIL": 2
+    },
+    "Y": {
+      "PASS": 2,
+      "FAIL": 2
+    }
+  },
+  "pareto": [
+    {
+      "fault": "Alignment",
+      "count": 1,
+      "cumulative_pct": 25
+    },
+    {
+      "fault": "Electrical",
+      "count": 1,
+      "cumulative_pct": 50
+    },
+    {
+      "fault": "Tie",
+      "count": 1,
+      "cumulative_pct": 75
+    },
+    {
+      "fault": "UNCLASSIFIED",
+      "count": 1,
+      "cumulative_pct": 100
+    }
+  ]
+}

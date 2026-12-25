@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopfloor-insights"
+dynamic = ["version"]
+description = "Local-first manufacturing test-log analytics: first-pass yield, retests, shifts and fault Pareto"
+readme = "docs/PYPI.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Fares Al-Shubeilat"}]
+keywords = ["manufacturing", "first-pass-yield", "quality-engineering", "traceability", "industrial-analytics", "csv", "local-first"]
+classifiers = ["Development Status :: 4 - Beta", "Environment :: Console", "Intended Audience :: Manufacturing", "Intended Audience :: Science/Research", "Operating System :: OS Independent", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only", "Programming Language :: Python :: 3.10", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Scientific/Engineering", "Topic :: Utilities"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://faresnov.com/software/shopfloor-insights"
+Documentation = "https://faresnov.com/software/shopfloor-insights-docs"
+Repository = "https://github.com/faresnov/shopfloor-insights"
+Issues = "https://github.com/faresnov/shopfloor-insights/issues"
+Changelog = "https://github.com/faresnov/shopfloor-insights/blob/main/CHANGELOG.md"
+
+[project.scripts]
+shopfloor-insights = "shopfloor_insights.cli:main"
+
+[tool.setuptools]
+packages = ["shopfloor_insights"]
+
+[tool.setuptools.dynamic]
+version = {attr = "shopfloor_insights.__version__"}

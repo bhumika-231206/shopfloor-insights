@@ -1,0 +1,4 @@
+include LICENSE README.md VERSION CITATION.cff CHANGELOG.md
+include docs/PYPI.md
+recursive-include tests *.py
+recursive-include benchmarks *.csv *.json *.md *.py
