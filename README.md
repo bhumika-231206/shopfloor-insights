@@ -1,37 +1,40 @@
-# Shopfloor Insights
+# Shopfloor Insights v1.0
 
-**Make sense of manufacturing test logs — without uploading them.**
+**Manufacturing intelligence, without the cloud.**
 
 [![Release](https://img.shields.io/github/v/release/faresnov/shopfloor-insights)](https://github.com/faresnov/shopfloor-insights/releases/latest) [![Tests](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/faresnov/shopfloor-insights/actions/workflows/tests.yml) [![MIT](https://img.shields.io/badge/license-MIT-176b5b)](LICENSE)
 
-An independent, local-first engineering tool for analyzing end-of-line and other production test CSV files. Designed for manufacturing, quality, controls and process engineers. No backend, account, external libraries or upload required.
+An independent, dependency-free, local-first engineering workspace for manufacturing, quality, controls and process engineers. Use the interactive dashboard, download the standalone HTML, or optionally install the Windows offline package. No backend, account or file upload is needed for analysis.
 
-**[Launch the interactive dashboard](https://faresnov.com/open-source/shopfloor-app)** · [Download offline HTML](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-insights.html) · [Engineering guide](docs/ENGINEERING_GUIDE.md) · [Contribute](CONTRIBUTING.md)
+**[Launch workspace](https://faresnov.com/open-source/shopfloor-app)** � [Releases](https://github.com/faresnov/shopfloor-insights/releases) � [Quick start](docs/QUICKSTART.md) � [Engineering guide](docs/ENGINEERING_GUIDE.md) � [Contribute](CONTRIBUTING.md)
 
-## Analyze in three steps
+## Four engineering workspaces
 
-1. Open the dashboard and explore its fictional sample. Or download the standalone HTML and open it offline.
-2. Import a CSV with the documented seven columns; filter by line, variant or dates and configure the UTC shift start.
-3. Compare first-pass and latest-pass unit yield, hourly pass/fail, retested units, fault Pareto and data quality; export grouped CSV or JSON.
+| Workspace | What you can do | Input |
+| --- | --- | --- |
+| Test analytics | FPY, latest-pass yield, retests, hourly and shift activity, fault Pareto, invalid and duplicate records | Test attempt CSV |
+| Unit traceability | Find full imported attempt history for an exact unit and see first/latest recorded outcomes | Test attempt CSV |
+| Statistical process control | I-MR charts, estimated 3� limits and single-point crossings on continuous measurements | Ordered measurement CSV |
+| OEE and downtime | Availability, performance, quality, OEE, effective cycle time, throughput, loss reasons | Production period totals + optional loss CSV |
 
-| Question | Tool |
-| --- | --- |
-| Are units passing on their first recorded attempt? | First-pass and latest-pass yield |
-| Which fault labels dominate failures? | Fault Pareto with cumulative share |
-| Do shifts or lines behave differently? | UTC shift and line breakdown |
-| Are repeated records skewing counts? | Duplicate/invalid row audit |
-| Can a colleague reproduce the analysis locally? | Portable HTML, Python CLI and synthetic fixtures |
+Browser print / Save as PDF, per-module JSON and spreadsheet-safe grouped test CSV help document results. Each workspace loads clearly identified fictional examples initially; they are independent, not one real process.
 
-## Input contract
-```csv
-attempt_id,timestamp,line,variant,unit_id,outcome,fault
-A-001,2026-01-01T07:00:00Z,DEMO-A,X,U-001,FAIL,F-A
-A-002,2026-01-01T07:10:00Z,DEMO-A,X,U-001,PASS,
-```
-These are invented records. Use globally unique unit IDs and distinct attempt IDs. All timestamps require a timezone offset. The browser app uses millisecond resolution; see [technical guide](docs/ENGINEERING_GUIDE.md).
+## Download and install
 
-## Python CLI (optional)
-Python 3.10+, standard library only.
+1. **[Standalone offline HTML](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-insights.html)**: open directly in a current Chrome, Edge or Firefox browser. No Python/Node required.
+2. **[Windows offline ZIP](https://github.com/faresnov/shopfloor-insights/releases/latest/download/shopfloor-insights-windows.zip)**: extract the entire archive and run Launch.cmd or optionally Install.cmd to install the local HTML and create a Start menu shortcut. Use Uninstall.cmd to remove the specifically installed files. No admin privileges or background service; unsigned scripts may be restricted by IT policy. This is not a native executable.
+3. Explore the fictional inputs (included in source and Windows ZIP): [test attempts](examples/demo.csv), [SPC measurements](examples/measurements.csv), [downtime reasons](examples/downtime.csv), [OEE example](examples/oee-input.json).
+
+## Reproducible workflows
+
+- [First-pass yield vs. attempt pass rate: worked article](https://faresnov.com/journal-first-pass-yield) � [four-attempt fictional CSV](https://faresnov.com/open-source/yield-tutorial-sample.csv).
+- [Full quick start with formulas, sample expected results and limitations](docs/QUICKSTART.md).
+- [Test analytics engineering and input contract](docs/ENGINEERING_GUIDE.md).
+- [Roadmap and contribution opportunities](docs/ROADMAP.md).
+
+## Python CLI (test analytics only)
+
+Python 3.10+, standard library only. The browser-specific SPC, OEE and unit history interfaces are implemented in JavaScript; the original Python CLI keeps the test analytics contract.
 
 ```sh
 python shopfloor.py generate sample.csv --count 240
@@ -39,21 +42,24 @@ python shopfloor.py analyze sample.csv --day-start 7 --report report.html --outp
 python -m unittest discover -s tests
 ```
 
-## Develop the browser app
+## Develop and verify
+
 Node.js 20+; no npm dependencies.
 
 ```sh
-node --test web/analytics.test.mjs
+node --test web/*.test.mjs
 node scripts/build-browser.mjs
+node scripts/package-windows.mjs
+node scripts/benchmark.mjs 100000
 ```
-Open `dist/shopfloor-insights.html` directly in your browser. The build embeds CSS, JavaScript and fictional sample data. Automated tests check parsing, shift boundaries, retests and agreement with the Python summary.
 
-## Documentation and support
-- [Engineering tutorial, metrics and limitations](docs/ENGINEERING_GUIDE.md)
-- [Worked example: first-pass yield vs. attempt pass rate](https://faresnov.com/journal-first-pass-yield) · [download the fictional CSV](https://faresnov.com/open-source/yield-tutorial-sample.csv)
-- [Roadmap and contribution opportunities](docs/ROADMAP.md)
-- [Releases](https://github.com/faresnov/shopfloor-insights/releases) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/faresnov/shopfloor-insights/issues)
+The compiled HTML contains the analytics engine, application and sample records. Windows packaging stages scripts, docs, samples and SHA-256 checksums. The release workflow tests Python and JavaScript before publishing. The benchmark constructs 100,000 fictional attempts with 50,000 unit IDs and checks expected counts. One local Windows / Node v24.22.3 run measured 215 ms parse + 227 ms summarize (5.14 MB, engine only, not UI; machine-specific, no performance guarantee). Re-run on your own system.
 
-Shopfloor Insights is not connected to real equipment, and is not a certified product-release, process-safety or control system. It has no employer data. Never upload confidential CSVs or reports to issues. Review permissions before using your own data.
+## Responsible engineering
 
-Developed by [Fares Al-Shubeilat](https://faresnov.com/) · MIT license.
+Use only records you are authorized to process. Test-window FPY is not lifetime unit history; calculated SPC limits are not specifications; OEE needs separate approved production input and loss data. Independent engineering analysis and learning, not a certified SPC, production-release, process-safety or control system. Never share confidential CSVs, reports or employer data via issues. No employer data or telemetry is included.
+
+Part of **[Faresnov Engineering](https://faresnov.com/engineering)** - related independent tools for battery telemetry, traceability, quality, fastening and other engineering workflows.
+
+[Release history](CHANGELOG.md) � [Issues](https://github.com/faresnov/shopfloor-insights/issues) � MIT � Developed by [Fares Al-Shubeilat](https://faresnov.com/).
+

@@ -32,7 +32,7 @@ CSV fields: attempt_id, timestamp, line, variant, unit_id, outcome, fault. All i
 
 Attempt pass rate = passed attempts / valid attempts. First-pass yield = units whose chronologically first recorded attempt passed / distinct units. Latest-pass yield uses the last recorded attempt. A tie is ordered by attempt_id. Unit identity is the unit_id, assumed globally unique; use a stable composite identifier if serials repeat across stations. Retested units have more than one recorded attempt. These describe the supplied observation window, not lifetime history or OEE. The line/variant breakdown counts attempts, not unique units.
 
-Two 12-hour UTC shifts are anchored to day-start hour (0–23), including overnight boundaries. Hourly bars use one common denominator (largest hourly count). Fault Pareto ranks failure counts and cumulative share; no causal conclusion is implied.
+Two 12-hour UTC shifts are anchored to day-start hour (0-23), including overnight boundaries. Hourly bars use one common denominator (largest hourly count). Fault Pareto ranks failure counts and cumulative share; no causal conclusion is implied.
 
 ## 4. Troubleshooting
 
@@ -41,3 +41,9 @@ Empty filters return zero counts and null percentages. Invalid rows and duplicat
 ## Contribution and privacy
 
 Use only authorized input. Keep real personal, employer and participant records out of issues, pull requests and sample datasets. Reproduce bugs using invented data, include the release version and exact command, and verify changes with the supplied tests. This tool is not certified to make product-release, safety or financial decisions.
+
+
+## v1.0 browser engineering workspaces
+
+See [Quick start](QUICKSTART.md) for the additional unit history, I-MR measurement and OEE/loss inputs, formulas, examples and limitations. These modules are independent of the test summary, never derive cycle time or OEE from the test cadence, and are not part of the Python CLI. Browser exports identify their source and filter scope. Use approved data and validate calculations before operational use.
+

@@ -1,5 +1,5 @@
 export const FIELDS = ['attempt_id','timestamp','line','variant','unit_id','outcome','fault'];
-export function parseCSV(text) {
+export function parseCSVRows(text) {
   text=text.replace(/^\uFEFF/,'');
   const rows=[]; let row=[], cell='', quoted=false, closed=false;
   function endCell(){row.push(cell);cell='';closed=false;}
@@ -15,6 +15,10 @@ export function parseCSV(text) {
   if(quoted)throw Error('Unclosed quoted CSV value.');
   if(cell!==''||row.length||closed)endRow();
   if(!rows.length)throw Error('CSV is empty.');
+  return rows;
+}
+export function parseCSV(text) {
+  const rows=parseCSVRows(text);
   const header=rows.shift().map(v=>v.trim());
   if(new Set(header).size!==header.length)throw Error('Duplicate column names.');
   const missing=FIELDS.filter(f=>!header.includes(f));
@@ -34,13 +38,17 @@ export function parseCSV(text) {
   return {records,issues};
 }
 export function shiftKey(t,start=7){
-  if(!Number.isInteger(start)||start<0||start>23)throw Error('Day start must be 00–23 UTC.');
+  if(!Number.isInteger(start)||start<0||start>23)throw Error('Day start must be 00-23 UTC.');
   const anchor=new Date(t);anchor.setUTCHours(start,0,0,0);
   if(t<+anchor)anchor.setUTCDate(anchor.getUTCDate()-1);
   return anchor.toISOString().slice(0,10)+(t>=+anchor+43200000?' / night':' / day');
 }
+export function filterRecords(records,filters={}){
+  const from=filters.from?Date.parse(filters.from+'T00:00:00Z'):-Infinity,to=filters.to?Date.parse(filters.to+'T00:00:00Z')+86400000:Infinity;
+  return records.filter(r=>(!filters.line||r.line===filters.line)&&(!filters.variant||r.variant===filters.variant)&&r.time>=from&&r.time<to);
+}
 export function summarize(records,issues={},dayStart=7,filters={}){
-  const rows=records.filter(r=>(!filters.line||r.line===filters.line)&&(!filters.variant||r.variant===filters.variant)&&(!filters.from||r.time>=Date.parse(filters.from+'T00:00:00Z'))&&(!filters.to||r.time<Date.parse(filters.to+'T00:00:00Z')+86400000));
+  const rows=filterRecords(records,filters);
   const groups={by_hour:new Map(),by_shift:new Map(),by_line:new Map(),by_variant:new Map()},faults=new Map(),units=new Map();let passed=0,failed=0;
   for(const r of rows){
     for(const [g,k] of [['by_hour',new Date(r.time).toISOString().slice(0,13).replace('T',' ')+':00 UTC'],['by_shift',shiftKey(r.time,dayStart)],['by_line',r.line],['by_variant',r.variant]]){
@@ -62,3 +70,4 @@ export function groupCSV(s){
   for(const k of ['by_shift','by_line','by_variant','by_hour'])for(const [name,v] of Object.entries(s[k]))rows.push([k,name,v.PASS,v.FAIL,v.PASS+v.FAIL,((100*v.PASS)/(v.PASS+v.FAIL)).toFixed(2)]);
   return rows.map(r=>r.map(safe).join(',')).join('\r\n')+'\r\n';
 }
+

@@ -1,18 +1,17 @@
 # Roadmap
 
-Shopfloor Insights prioritizes reproducible analytics, data privacy and transparent metric definitions.
+## v1.0 - shipped functionality
+- Local-first CSV test analytics, shift and fault views, unit history.
+- I-MR charts and independently supplied OEE/downtime workflow.
+- JSON, grouped CSV and browser print report; standalone HTML and Windows offline package.
 
-## Near-term contribution opportunities
+## Prioritized proposed next work
+1. User feedback and reproducible synthetic issue examples.
+2. Explicit column mapping and saved import profiles, with validation and schema versioning.
+3. Local timezone/shift definitions including daylight-saving boundaries; retain explicit UTC until validated.
+4. Flexible SPC baseline selection, nonrandom-pattern rules and subgroup charts with qualified statistical review.
+5. Event-interval downtime schema with overlap validation; multi-product ideal-cycle handling.
+6. Large-file streaming, performance measurements including browser rendering, and additional accessibility testing.
 
-- CSV schema mapping for fictional vendor-style headers, with explicit user mapping and regression tests.
-- Export a compact printable summary with filter scope and metric definitions.
-- Extend boundary test fixtures (offset changes, UTC date filters, malformed data and repeats).
-- Improve keyboard and screen-reader chart navigation with explicit accessible text summaries.
+Not planned: machine-control instructions, cloud upload of production records, automatic quality-release decisions. Ideas and small test contributions are welcome through GitHub issues. Use synthetic fixtures only.
 
-## Future exploration
-
-- Configurable shift lengths and plant-local timezone display (preserve UTC calculation).
-- Staged imports for multiple files, with duplicate detection across files.
-- Optional SPC and trend analysis with documented assumptions and clear warnings for insufficient data.
-
-These are proposals, not commitments. Report problems using fictional reproductions. Do not contribute employer code, actual manufacturing records or private research data.

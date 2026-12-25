@@ -23,8 +23,9 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s tests
-      - run: node --test web/analytics.test.mjs
+      - run: node --test web/*.test.mjs
       - run: node scripts/build-browser.mjs
+      - run: node scripts/package-windows.mjs
   publish:
     if: github.ref == 'refs/heads/main'
     needs: verify
@@ -39,6 +40,9 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-browser.mjs
+      - run: node scripts/package-windows.mjs
+      - name: Archive Windows offline package
+        run: cd dist/windows && zip -q -r ../shopfloor-insights-windows.zip .
       - name: Publish release from tested commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,4 +57,5 @@ jobs:
           fi
           flags=()
           if [[ "$tag" == *-* ]]; then flags+=(--prerelease --latest=false); fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}" dist/shopfloor-insights.html
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}" dist/shopfloor-insights.html dist/shopfloor-insights-windows.zip
+

@@ -18,5 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s tests
-      - run: node --test web/analytics.test.mjs
+      - run: node --test web/*.test.mjs
       - run: node scripts/build-browser.mjs
+      - run: node scripts/package-windows.mjs
+      - run: node scripts/benchmark.mjs 100000
+

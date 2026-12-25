@@ -1,13 +1,21 @@
 # Changelog
 
-## v0.3.0 — local-first dashboard
+## v1.0.0 - 2026-12-24
+
+- Introduced separate unit-history, I-MR SPC and OEE/downtime workspaces with explicit source/metric scopes.
+- Added measurement and downtime CSV templates, JSON exports and browser print styles.
+- Preserved original test CSV and Python CLI contract; optimized date filtering and added analysis context to browser export.
+- Added offline Windows package with optional per-user install, portable launcher, checksum manifest, quick start and reproducible benchmark.
+- Expanded JavaScript test suite across malformed input, edge cases and closed-form examples.
+
+## v0.3.0 - local-first dashboard
 
 - Standalone, dependency-free browser app with CSV import, sample, filters, metrics, charts and group tables
 - UTC shift selection and date range; JSON and spreadsheet-safe grouped CSV export
 - Strict CSV parsing, malformed input feedback and import-wide data-quality audit
 - Automated browser analytics tests with Python sample parity and offline HTML release artifact
 
-## v0.2.0 — engineering toolkit release
+## v0.2.0 - engineering toolkit release
 
 - First-pass and latest-pass unit yields, retest counts and attempt pass rate
 - Line/variant filters and JSON output
@@ -19,3 +27,4 @@ See [tutorial and technical reference](docs/ENGINEERING_GUIDE.md). All included 
 ## Initial source publication
 
 Original independently written portfolio source and demonstration fixtures.
+

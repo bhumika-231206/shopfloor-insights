@@ -1,12 +1,17 @@
-## Shopfloor Insights v0.3.0
+## Shopfloor Insights v1.0.0
 
-The flagship release adds an interactive, local-first manufacturing test analytics dashboard.
+First stable major release of the local-first, independent engineering workspace.
 
-- Open the included `shopfloor-insights.html` file directly in a browser, without Python, Node.js or an internet connection.
-- Load the embedded synthetic sample or import an authorized CSV (up to 25 MB).
-- Select line, variant, UTC dates and shift start; examine first/latest unit yield, retests, activity, faults and quality counts.
-- Export grouped CSV and JSON. Original source and Python CLI remain available.
+- Test analytics retains the existing CSV contract, UTC shift filters, first/latest recorded unit yield, Pareto and group export.
+- Unit history searches imported attempts by exact unit ID.
+- SPC workspace accepts ordered continuous measurements and visualizes individuals and moving ranges, estimates control limits, flags single-point crossings, and exports JSON.
+- OEE workspace calculates availability, performance and quality from separate period inputs, plus effective cycle time, throughput and an optional downtime CSV breakdown.
+- Browser print / Save PDF and a Windows offline ZIP with portable launcher, optional per-user installation and uninstall scripts, examples, guide and checksums.
+- Expanded automated tests, reproducible synthetic benchmark, and practical documentation.
 
-[Live dashboard](https://faresnov.com/open-source/shopfloor-app) · [Engineering guide](https://github.com/faresnov/shopfloor-insights/blob/main/docs/ENGINEERING_GUIDE.md)
+[Live workspace](https://faresnov.com/open-source/shopfloor-app) � [Quick start](https://github.com/faresnov/shopfloor-insights/blob/main/docs/QUICKSTART.md) � [Engineering suite](https://faresnov.com/engineering)
 
-All examples are fictional. Import validation is intentionally limited to the documented schema; this is not production control or a certified quality decision system. No backend telemetry or file upload.
+**Installation:** download HTML for a browser-only offline experience, or extract the Windows ZIP and use Launch.cmd. Install.cmd is an optional unsigned per-user installer for the offline web app, not a native executable.
+
+No employer data. Use approved inputs and validate results; not a certified equipment-control, safety, SPC or quality-release system. Browser modules process data in memory with no backend or upload.
+
