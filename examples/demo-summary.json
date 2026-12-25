@@ -1,0 +1,102 @@
+{
+  "attempts": 96,
+  "unique_units": 96,
+  "attempt_pass_pct": 81.25,
+  "first_pass_units": 78,
+  "first_pass_pct": 81.25,
+  "latest_pass_units": 78,
+  "latest_pass_pct": 81.25,
+  "retested_units": 0,
+  "by_variant": {
+    "X": {
+      "PASS": 45,
+      "FAIL": 14
+    },
+    "Y": {
+      "PASS": 33,
+      "FAIL": 4
+    }
+  },
+  "passed": 78,
+  "failed": 18,
+  "by_hour": {
+    "2026-01-01 06:00 UTC": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "2026-01-01 07:00 UTC": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "2026-01-01 08:00 UTC": {
+      "PASS": 10,
+      "FAIL": 0
+    },
+    "2026-01-01 09:00 UTC": {
+      "PASS": 7,
+      "FAIL": 3
+    },
+    "2026-01-01 10:00 UTC": {
+      "PASS": 6,
+      "FAIL": 4
+    },
+    "2026-01-01 11:00 UTC": {
+      "PASS": 8,
+      "FAIL": 2
+    },
+    "2026-01-01 12:00 UTC": {
+      "PASS": 10,
+      "FAIL": 0
+    },
+    "2026-01-01 13:00 UTC": {
+      "PASS": 6,
+      "FAIL": 4
+    },
+    "2026-01-01 14:00 UTC": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "2026-01-01 15:00 UTC": {
+      "PASS": 4,
+      "FAIL": 2
+    }
+  },
+  "by_shift": {
+    "2025-12-31 / night": {
+      "PASS": 9,
+      "FAIL": 1
+    },
+    "2026-01-01 / day": {
+      "PASS": 69,
+      "FAIL": 17
+    }
+  },
+  "by_line": {
+    "DEMO-A": {
+      "PASS": 41,
+      "FAIL": 11
+    },
+    "DEMO-B": {
+      "PASS": 37,
+      "FAIL": 7
+    }
+  },
+  "pareto": [
+    {
+      "fault": "F-A",
+      "count": 9,
+      "cumulative_pct": 50.0
+    },
+    {
+      "fault": "F-B",
+      "count": 6,
+      "cumulative_pct": 83.3
+    },
+    {
+      "fault": "F-C",
+      "count": 3,
+      "cumulative_pct": 100.0
+    }
+  ],
+  "data_quality": {}
+}

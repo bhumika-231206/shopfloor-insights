@@ -50,25 +50,35 @@ def read_records(path):
 
 def shift_key(timestamp, start=7):
     """Two 12-hour UTC shifts; night-shift date anchored on its start."""
-    if not 0 <= start <= 11: raise ValueError("day start must be between 00 and 11 UTC")
+    if not isinstance(start, int) or not 0 <= start <= 23: raise ValueError("day start must be between 00 and 23 UTC")
     anchor=timestamp.replace(hour=start, minute=0,second=0,microsecond=0)
     if timestamp<anchor: anchor-=timedelta(days=1)
     night=timestamp>=anchor+timedelta(hours=12)
     return anchor.date().isoformat()+(" / night" if night else " / day")
 
 def analyze(records, issues=None, day_start=7):
-    by_hour, by_shift, faults, by_line = {}, {}, Counter(), {}
+    by_hour, by_shift, faults, by_line, by_variant, units = {}, {}, Counter(), {}, {}, {}
+    if not isinstance(day_start, int) or not 0 <= day_start <= 23: raise ValueError("day start must be between 00 and 23 UTC")
     for r in records:
         bucket = r["timestamp"].strftime("%Y-%m-%d %H:00 UTC")
-        for groups, key in [(by_hour,bucket),(by_shift,shift_key(r["timestamp"],day_start)),(by_line,r["line"])]:
+        for groups, key in [(by_hour,bucket),(by_shift,shift_key(r["timestamp"],day_start)),(by_line,r["line"]),(by_variant,r["variant"])]:
             groups.setdefault(key,{"PASS":0,"FAIL":0})[r["outcome"]]+=1
+        units.setdefault(r["unit_id"], []).append(r)
         if r["outcome"]=="FAIL": faults[r["fault"]]+=1
     failure_total=sum(faults.values())
     running=0; pareto=[]
     for code,count in sorted(faults.items(), key=lambda item:(-item[1],item[0])):
         running+=count
         pareto.append({"fault":code,"count":count,"cumulative_pct":round(100*running/failure_total,1)})
-    return {"attempts":len(records),"unique_units":len({r["unit_id"] for r in records}),
+    ordered = [sorted(group, key=lambda r: (r["timestamp"], r["attempt_id"])) for group in units.values()]
+    pct = lambda n, d: round(100*n/d, 2) if d else None
+    first_pass = sum(g[0]["outcome"] == "PASS" for g in ordered)
+    latest_pass = sum(g[-1]["outcome"] == "PASS" for g in ordered)
+    return {"attempts":len(records),"unique_units":len(units),
+            "attempt_pass_pct":pct(len(records)-failure_total,len(records)),
+            "first_pass_units":first_pass,"first_pass_pct":pct(first_pass,len(units)),
+            "latest_pass_units":latest_pass,"latest_pass_pct":pct(latest_pass,len(units)),
+            "retested_units":sum(len(g)>1 for g in ordered), "by_variant":dict(sorted(by_variant.items())),
             "passed":sum(r["outcome"]=="PASS" for r in records), "failed":failure_total,
             "by_hour":dict(sorted(by_hour.items())), "by_shift":dict(sorted(by_shift.items())), "by_line":dict(sorted(by_line.items())),
             "pareto":pareto,"data_quality":issues or {}}
@@ -83,25 +93,32 @@ def render(summary, path):
     def table(groups):
         return '<table><thead><tr><th>Group</th><th>Pass</th><th>Fail</th></tr></thead><tbody>'+''.join(f'<tr><td>{escape(k)}</td><td>{v["PASS"]}</td><td>{v["FAIL"]}</td></tr>' for k,v in groups.items())+'</tbody></table>'
     quality=escape(json.dumps(summary["data_quality"],sort_keys=True))
+    def fmt(value): return "N/A" if value is None else f"{value:.2f}%"
+    yields = f'<section><h2>Unit yield metrics</h2><p>Attempt pass rate: {fmt(summary["attempt_pass_pct"])} · First-pass yield: {fmt(summary["first_pass_pct"])} · Latest-pass yield: {fmt(summary["latest_pass_pct"])} · Retested units: {summary["retested_units"]}</p><p>Metrics describe the supplied observation window only.</p></section>'
     Path(path).write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shopfloor Insights</title>
 <style>body{{font:16px/1.55 system-ui,sans-serif;background:#f3f6f1;color:#172c20;max-width:1100px;padding:30px;margin:auto}}h1{{font-size:clamp(2rem,5vw,4rem);line-height:1.1}}section{{padding:22px;background:white;border:1px solid #c8d8cc;margin:18px 0}}.note{{background:#fff0d4;padding:12px}}.stats{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}.stat{{background:#163b2b;color:white;padding:15px}}.stat strong{{display:block;font-size:2rem}}.row{{display:grid;grid-template-columns:180px 1fr 150px;align-items:center;gap:12px;margin:11px 0;font-size:.88rem}}.bar{{display:flex;background:#ebf0ea;height:20px}}i{{background:#507c61}}b{{background:#c18c43}}table{{width:100%;border-collapse:collapse}}th,td{{text-align:left;padding:9px;border-bottom:1px solid #ddd}}@media(max-width:600px){{body{{padding:13px}}.stats{{grid-template-columns:1fr 1fr}}.row{{grid-template-columns:1fr auto}}.bar{{grid-column:1 / -1;grid-row:2}}}}</style>
 <h1>Shopfloor Insights</h1><p class="note">Independent demonstration — sample data is synthetic. If you supplied your own CSV, the report contains your input data; do not publish it without permission.</p>
 <div class="stats">{''.join(f'<div class="stat"><strong>{summary[k]}</strong>{label}</div>' for k,label in [('attempts','Test attempts'),('unique_units','Unique units'),('passed','Pass'),('failed','Fail')])}</div>
-<section><h2>Hourly test activity</h2><p>Green = pass · amber = fail · UTC hours</p>{rows or '<p>No valid events.</p>'}</section><section><h2>Fault ranking</h2>{fault or '<p>No failures.</p>'}</section>
-<section><h2>Shift totals</h2>{table(summary['by_shift'])}<h2>Line totals</h2>{table(summary['by_line'])}</section><section><h2>Data quality</h2><p>{quality}</p></section><p>Independent demo by <a href="https://faresnov.com">Fares Al-Shubeilat</a>.</p></html>""",encoding="utf-8")
+{yields}<section><h2>Hourly test activity</h2><p>Green = pass · amber = fail · UTC hours</p>{rows or '<p>No valid events.</p>'}</section><section><h2>Fault ranking</h2>{fault or '<p>No failures.</p>'}</section>
+<section><h2>Shift totals</h2>{table(summary['by_shift'])}<h2>Line totals</h2>{table(summary['by_line'])}<h2>Variant totals</h2>{table(summary['by_variant'])}</section><section><h2>Data quality</h2><p>{quality}</p></section><p>Independent demo by <a href="https://faresnov.com">Fares Al-Shubeilat</a>.</p></html>""",encoding="utf-8")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)
     demo=sub.add_parser("generate")
     demo.add_argument("csv");demo.add_argument("--count",type=int,default=240);demo.add_argument("--seed",type=int,default=42)
-    run=sub.add_parser("analyze");run.add_argument("csv");run.add_argument("--report");run.add_argument("--day-start",type=int,default=7)
+    run=sub.add_parser("analyze");run.add_argument("csv");run.add_argument("--report");run.add_argument("--day-start",type=int,choices=range(24),default=7)
+    run.add_argument("--line");run.add_argument("--variant");run.add_argument("--output",help="Write summary JSON to this path")
     a=p.parse_args()
     if a.command=="generate":
         if a.count<1: p.error("count must be positive")
         generate(a.csv,a.count,a.seed)
     else:
-        records,issues=read_records(a.csv);summary=analyze(records,issues,a.day_start)
+        records,issues=read_records(a.csv)
+        records=[r for r in records if (a.line is None or r["line"]==a.line) and (a.variant is None or r["variant"]==a.variant)]
+        summary=analyze(records,issues,a.day_start)
         if a.report:render(summary,a.report)
-        print(json.dumps(summary,indent=2))
+        output=json.dumps(summary,indent=2)
+        if a.output: Path(a.output).write_text(output+"\n",encoding="utf-8")
+        print(output)
 if __name__=="__main__": main()

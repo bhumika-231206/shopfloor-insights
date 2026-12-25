@@ -1,5 +1,7 @@
 # Shopfloor Insights
 
+[![Automated release](https://github.com/faresnov/shopfloor-insights/actions/workflows/release.yml/badge.svg)](https://github.com/faresnov/shopfloor-insights/actions/workflows/release.yml) [![Releases](https://img.shields.io/github/v/release/faresnov/shopfloor-insights?include_prereleases)](https://github.com/faresnov/shopfloor-insights/releases)
+
 Independent, open-source Python demonstration of production test-data analytics. Designed for explaining manufacturing engineering concepts using **fictional** records; it is not an employer production system.
 
 ## Why it exists
@@ -22,3 +24,12 @@ CSV headers: attempt_id,timestamp,line,variant,unit_id,outcome,fault. Use an ISO
 No actual equipment records, employer data, credentials, product identifiers or production metrics are included. The report is informational and does not implement equipment control or product-release decisions.
 
 Fares Al-Shubeilat · [faresnov.com](https://faresnov.com) · MIT
+
+## Versioned release & technical guide
+
+- [Download source releases](https://github.com/faresnov/shopfloor-insights/releases)
+- [Engineering tutorial and input/output reference](docs/ENGINEERING_GUIDE.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+
+Current source version: **v0.2.0**.

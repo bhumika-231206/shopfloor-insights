@@ -31,4 +31,14 @@ class TestAnalysis(unittest.TestCase):
             rows,issues=s.read_records(data)
             self.assertEqual(len(rows),1)
             self.assertEqual(issues,{"duplicate_attempt_id":1,"invalid_row":1})
+    def test_retest_yields_and_empty_metrics(self):
+        records = [dict(attempt_id="2",timestamp=datetime(2026,1,1,8,tzinfo=timezone.utc),line="A",variant="X",unit_id="U",outcome="PASS",fault=""),
+                   dict(attempt_id="1",timestamp=datetime(2026,1,1,7,tzinfo=timezone.utc),line="A",variant="X",unit_id="U",outcome="FAIL",fault="F")]
+        report=s.analyze(records)
+        self.assertEqual(report["first_pass_pct"],0)
+        self.assertEqual(report["latest_pass_pct"],100)
+        self.assertEqual(report["retested_units"],1)
+        self.assertEqual(report["by_variant"]["X"],{"PASS":1,"FAIL":1})
+        self.assertIsNone(s.analyze([])["first_pass_pct"])
+        self.assertEqual(s.shift_key(datetime(2026,1,2,6,tzinfo=timezone.utc),18),"2026-01-01 / night")
 if __name__=="__main__": unittest.main()
