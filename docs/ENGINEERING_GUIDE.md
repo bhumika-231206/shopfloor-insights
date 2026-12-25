@@ -2,6 +2,16 @@
 
 Shift-aware production test analysis with first/latest unit yields, variant summaries and portable reports.
 
+## Browser quick start (v0.3.0)
+
+1. [Open the live dashboard](https://faresnov.com/open-source/shopfloor-app) or download the HTML asset from Releases. No server processing, CDN libraries, or persistent storage is required.
+2. The default dataset is explicitly synthetic. Examine the KPI cards; choose a line or variant and notice that first/latest pass rates are recalculated from that selection.
+3. Download the header template, populate it with authorized test records, then select the CSV. UTF-8, comma-separated, optional UTF-8 BOM, quoted commas, doubled quotes and quoted newlines are supported. Max file size 25 MB. Header names are case-sensitive; extra columns are permitted; uneven rows are invalid. Malformed quoting or missing/duplicate headers stops import; previous analysis remains visible.
+4. Choose inclusive UTC From and Through dates; day-shift starts at the selected UTC hour. Two 12-hour shifts are used. A shift can span UTC midnight.
+5. Export summary JSON (the metrics and grouped aggregates) or grouped CSV (attempt counts and pass rates by hour, shift, line and variant). Formula-like labels are prefixed with an apostrophe in CSV exports. Exports can contain confidential labels; manage them under your organization's policies.
+
+Use ISO 8601 timestamps with seconds and a numeric timezone offset or Z; browser timestamps are millisecond resolution (the CLI may retain finer precision). Labels must not contain real identifiers in public examples. For large files, split into relevant observation windows; unit yields then describe each window, not merged lifetime history.
+
 ## 1. Run a fictional shift report
 
 Requires Python 3.10+. From the repository root:

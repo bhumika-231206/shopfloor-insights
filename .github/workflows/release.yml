@@ -19,7 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m unittest discover -s tests
+      - run: node --test web/analytics.test.mjs
+      - run: node scripts/build-browser.mjs
   publish:
     if: github.ref == 'refs/heads/main'
     needs: verify
@@ -30,6 +35,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-browser.mjs
       - name: Publish release from tested commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,4 +53,4 @@ jobs:
           fi
           flags=()
           if [[ "$tag" == *-* ]]; then flags+=(--prerelease --latest=false); fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Shopfloor Insights $tag" --notes-file RELEASE_NOTES.md "${flags[@]}" dist/shopfloor-insights.html
