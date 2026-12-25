@@ -5,4 +5,4 @@
 - Add importer and comparison tests; retain synthetic sample, four engineering workspaces, offline HTML and Windows launcher ZIP.
 - Add project security policy and knowledge/impact links. No private data upload or external analytics in offline file.
 
-Version-specific DOI is pending archiving; cite the exact GitHub tag until it is issued.
+Version-specific DOI: https://doi.org/10.5281/zenodo.25622776.
