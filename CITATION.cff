@@ -5,7 +5,8 @@ type: software
 authors:
   - given-names: Fares
     family-names: Al-Shubeilat
+    orcid: "https://orcid.org/0009-0005-3147-0691"
 repository-code: "https://github.com/faresnov/shopfloor-insights"
 url: "https://faresnov.com/open-source/shopfloor-app"
 license: MIT
-version: "1.0.1"
+version: "1.1.0"

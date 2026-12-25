@@ -53,3 +53,10 @@ export function calculateOEE(input){
 export function unitHistory(records,id){
   return records.filter(r=>r.unit_id===id).sort((a,b)=>a.time-b.time||(a.attempt_id<b.attempt_id?-1:a.attempt_id>b.attempt_id?1:0));
 }
+
+export function spcCSV(result){
+  const rangeBySequence=new Map(result.movingRanges.map(r=>[r.sequence,r]));
+  const header='sequence,value,individual_center,individual_lcl,individual_ucl,individual_limit_crossing,moving_range,mr_center,mr_lcl,mr_ucl,mr_limit_crossing';
+  const rows=result.individuals.map(p=>{const r=rangeBySequence.get(p.sequence);return [p.sequence,p.value,result.mean,result.lcl,result.ucl,p.outside,r?.value??'',result.mrbar,result.mrLcl,result.mrUcl,r?.outside??''].join(',');});
+  return [header,...rows].join('\n')+'\n';
+}

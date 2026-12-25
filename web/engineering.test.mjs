@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseMeasurements,imr,parseLosses,calculateOEE,unitHistory} from './engineering.mjs';
+import {parseMeasurements,imr,parseLosses,calculateOEE,unitHistory,spcCSV} from './engineering.mjs';
 import {parseCSV,filterRecords,summarize} from './analytics.mjs';
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9,`${actual} != ${expected}`);
 test('I-MR hand-calculated limits, ordering and moving ranges',()=>{
@@ -32,3 +32,5 @@ test('history searches full imported unit and filter preserves UTC date window',
   const p=parseCSV('attempt_id,timestamp,line,variant,unit_id,outcome,fault\na2,2026-01-02T00:02:00Z,L,V,U,PASS,\na1,2026-01-01T23:59:00Z,L,V,U,FAIL,F\na3,2026-01-02T00:00:00Z,L,V,V,PASS,');
   assert.deepEqual(unitHistory(p.records,'U').map(r=>r.attempt_id),['a1','a2']);assert.equal(filterRecords(p.records,{from:'2026-01-02',to:'2026-01-02'}).length,2);assert.equal(summarize(p.records,p.issues,7,{from:'2026-01-02'}).first_pass_pct,100);
 });
+
+test('SPC export has an ordered numeric row per observation and blank first range',()=>{const r=imr(parseMeasurements('sequence,value\n3,14\n1,10\n2,12\n'));const rows=spcCSV(r).trimEnd().split('\n').map(x=>x.split(','));assert.equal(rows.length,4);assert.equal(rows[0][6],'moving_range');assert.equal(rows[1][0],'1');assert.equal(rows[1][6],'');assert.equal(rows[1][10],'');assert.equal(rows[2][6],'2');assert.equal(rows[3][10],'false');});

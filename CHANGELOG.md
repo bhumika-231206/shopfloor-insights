@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — 2026-12-25
+
+- Export ordered SPC point and moving-range rows as CSV, including computed limits, centerlines, and individual/range crossing flags.
+- Add an independent export test and researcher identity link.
+
 ## v1.0.1 - 2026-12-24
 
 - Preserve UTF-8 text in application, exports and technical documentation.

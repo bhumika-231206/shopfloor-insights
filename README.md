@@ -1,4 +1,4 @@
-# Shopfloor Insights v1.0
+# Shopfloor Insights v1.1
 
 **Manufacturing intelligence, without the cloud.**
 
@@ -12,7 +12,7 @@ For quick individual calculations, see the **[free Engineering Toolbox](https://
 
 ## Cite this software
 
-Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). Cite the exact version and repository URL in reproducible work.
+Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). [ORCID: 0009-0005-3147-0691](https://orcid.org/0009-0005-3147-0691). Cite the exact version and repository URL in reproducible work.
 
 ## Four engineering workspaces
 
@@ -23,7 +23,7 @@ Use GitHub's “Cite this repository” button or [CITATION.cff](CITATION.cff). 
 | Statistical process control | I-MR charts, estimated 3σ limits and single-point crossings on continuous measurements | Ordered measurement CSV |
 | OEE and downtime | Availability, performance, quality, OEE, effective cycle time, throughput, loss reasons | Production period totals + optional loss CSV |
 
-Browser print / Save as PDF, per-module JSON and spreadsheet-safe grouped test CSV help document results. Each workspace loads clearly identified fictional examples initially; they are independent, not one real process.
+Browser print / Save as PDF, per-module JSON, SPC point-level CSV (limits and crossing flags), and spreadsheet-safe grouped test CSV help document results. Each workspace loads clearly identified fictional examples initially; they are independent, not one real process.
 
 ## Download and install
 

@@ -40,3 +40,8 @@ Fictional example: 480 planned min, 60 downtime min, 30 ideal s, 760 total, 740 
 - Local-first means the app does not upload file content or collect telemetry. Browser extensions, managed computers, downloads, print destinations and external links are outside the app's control. Never upload proprietary data to GitHub or other public channels.
 
 This independent MIT-licensed analysis tool uses synthetic examples and is not a certified quality, process-safety, equipment-control or product-release system.
+
+
+### SPC spreadsheet export (v1.1.0)
+
+After importing or loading the fictional measurement sample, select **Export SPC CSV**. One row per ordered measurement includes the individuals centerline and limits, crossing flag, adjacent moving range and range limits/flag. The first observation has no prior moving range, so those two cells are blank. Use these values to reproduce the I-MR plot in a spreadsheet; they are not acceptance limits.

@@ -1,5 +1,5 @@
 import {FIELDS,parseCSV,summarize,groupCSV} from './analytics.mjs';
-import {parseMeasurements,imr,parseLosses,calculateOEE,unitHistory} from './engineering.mjs';
+import {parseMeasurements,imr,parseLosses,calculateOEE,unitHistory,spcCSV} from './engineering.mjs';
 const sampleCSV=/* SAMPLE_CSV */ '';
 const $=id=>document.getElementById(id);
 const node=(tag,content,cls)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=content;if(cls)n.className=cls;return n;};
@@ -17,7 +17,7 @@ function download(name,content,type){const url=URL.createObjectURL(new Blob([con
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1024*1024){message('CSV exceeds 25 MB. Split into smaller observation windows.',true);return;}try{ingest(await f.text(),f.name);}catch(err){message('Unable to read CSV: '+err.message,true);}e.target.value='';});
 $('sample').onclick=()=>ingest(sampleCSV,'Synthetic sample');
 $('template').onclick=()=>download('shopfloor-template.csv',FIELDS.join(',')+'\n','text/csv;charset=utf-8');
-$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.0.1',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
+$('json').onclick=()=>{if(summary)download('shopfloor-summary.json',JSON.stringify({version:'1.1.0',source,filters:{line:$('line').value,variant:$('variant').value,from:$('from').value,to:$('to').value,day_start_utc:Number($('start').value)},...summary},null,2),'application/json');};
 $('csv').onclick=()=>{if(summary)download('shopfloor-groups.csv',groupCSV(summary),'text/csv;charset=utf-8');};
 for(const id of ['line','variant','from','to','start'])$(id).addEventListener('change',render);
 $('reset').onclick=()=>{for(const id of ['line','variant','from','to'])$(id).value='';$('start').value='7';render();};
@@ -76,7 +76,8 @@ function bindInput(id,fn,statusId){$(id).addEventListener('change',async e=>{con
 bindInput('spc-file',ingestSPC,'spc-status');bindInput('loss-file',ingestLosses,'loss-status');
 $('spc-sample').onclick=()=>ingestSPC(measurementSample,'Fictional cycle-time sample (seconds)');
 $('spc-template').onclick=()=>download('shopfloor-measurements-template.csv','sequence,value\n','text/csv;charset=utf-8');
-$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.0.1',source:spcSource,...spcResult},null,2),'application/json');};
+$('spc-csv').onclick=()=>{if(spcResult)download('shopfloor-spc.csv',spcCSV(spcResult),'text/csv');};
+$('spc-export').onclick=()=>{if(spcResult)download('shopfloor-spc.json',JSON.stringify({version:'1.1.0',source:spcSource,...spcResult},null,2),'application/json');};
 $('loss-sample').onclick=()=>ingestLosses(lossSample,'Fictional downtime reasons');
 $('loss-template').onclick=()=>download('shopfloor-loss-template.csv','reason,minutes\n','text/csv;charset=utf-8');
 function invalidateOEE(){oeeResult=null;$('oee-metrics').replaceChildren();setModuleStatus('oee-status','Inputs changed. Calculate to refresh.');}
@@ -92,7 +93,7 @@ function runOEE(){
 $('oee-calc').onclick=()=>{if(!oeeSource)oeeSource='User-supplied production inputs';runOEE();};
 $('oee-sample').onclick=()=>{for(const [k,v] of Object.entries({planned:480,downtime:60,ideal:30,total:760,good:740}))$('oee-'+k).value=v;oeeSource='Fictional production period';runOEE();};
 $('loss-use').onclick=()=>{if(!lossResult){setModuleStatus('loss-status','Load a loss CSV first.',true);return;}$('oee-downtime').value=lossResult.total;oeeSource='Production inputs with downtime from '+lossSource;invalidateOEE();};
-$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.0.1',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
+$('oee-export').onclick=()=>{if(oeeResult)download('shopfloor-oee.json',JSON.stringify({version:'1.1.0',source:oeeSource,metrics:oeeResult},null,2),'application/json');};
 $('print').onclick=()=>window.print();
 $('spc-sample').click();$('oee-sample').click();$('loss-sample').click();
 
