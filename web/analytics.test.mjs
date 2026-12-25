@@ -13,3 +13,32 @@ test('retests, duplicate IDs and invalid calendar dates',()=>{const {records,iss
 test('offset and UTC shift boundaries',()=>{assert.equal(shiftKey(Date.parse('2026-01-02T05:00:00+02:00')),'2026-01-01 / night');assert.equal(shiftKey(Date.parse('2026-01-02T07:00:00Z')),'2026-01-02 / day');});
 test('malformed CSV errors; no-event rate is null',()=>{assert.throws(()=>parseCSV(header+'"bad'));assert.throws(()=>parseCSV('a,b\nx,y'));assert.equal(summarize([]).first_pass_pct,null);});
 test('formula-like labels protected in exported CSV',()=>{const {records}=parseCSV(header+row('a','2026-01-01T10:00:00Z','=HYPERLINK(1)','U','PASS'));assert.match(groupCSV(summarize(records)),/"'=HYPERLINK\(1\)"/);});
+test('fractional offsets straddle UTC midnight within one night shift',()=>{
+ const {records,issues}=parseCSV(header+[
+  row('a','2026-01-02T05:29:00+05:30','L','U','FAIL','F'),
+  row('b','2026-01-01T20:31:00-03:30','L','U','PASS'),
+  row('c','2026-01-02T12:45:00+05:45','L','V','PASS')
+ ].join('\n'));
+ const s=summarize(records,issues);
+ assert.deepEqual(s.by_shift,{
+  '2026-01-01 / night':{PASS:1,FAIL:1},
+  '2026-01-02 / day':{PASS:1,FAIL:0}
+ });
+ assert.equal(s.retested_units,1);
+ assert.equal(s.attempt_pass_pct,66.67);
+ assert.equal(s.first_pass_pct,50);
+ assert.equal(s.latest_pass_pct,100);
+});
+
+test('a repeated attempt ID is discarded even when the variant changes',()=>{
+ const {records,issues}=parseCSV(header+[
+  'a,2026-01-01T08:00:00Z,L,X,U,FAIL,F',
+  'a,2026-01-01T08:01:00Z,L,Y,V,PASS,',
+  'b,2026-01-01T08:02:00Z,L,Y,W,PASS,'
+ ].join('\n'));
+ const s=summarize(records,issues);
+ assert.deepEqual(issues,{invalid_row:0,duplicate_attempt_id:1});
+ assert.equal(s.attempts,2);
+ assert.deepEqual(s.by_variant,{X:{PASS:0,FAIL:1},Y:{PASS:1,FAIL:0}});
+ assert.equal(s.attempt_pass_pct,50);
+});

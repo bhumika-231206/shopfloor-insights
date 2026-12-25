@@ -34,6 +34,13 @@ Attempt pass rate = passed attempts / valid attempts. First-pass yield = units w
 
 Two 12-hour UTC shifts are anchored to day-start hour (0–23), including overnight boundaries. Hourly bars use one common denominator (largest hourly count). Fault Pareto ranks failure counts and cumulative share; no causal conclusion is implied.
 
+### Worked examples for the browser tests
+
+The fictional cases in `web/analytics.test.mjs` use a 07:00 UTC day start.
+
+- **Overnight retest.** Unit U fails at 05:29 (+05:30) on January 2 and passes at 20:31 (−03:30) on January 1. In UTC these are January 1 at 23:59 and January 2 at 00:01, both in the January 1 night shift. Unit V passes at 12:45 (+05:45), exactly 07:00 UTC on January 2. Two of three attempts pass (66.67%). One of two units passes first time (50%) and both pass on their latest attempt (100%).
+- **Duplicate across variants.** Attempt a fails on X and is then repeated as a pass on Y. Only the first occurrence counts. A separate attempt b passes on Y, leaving one failure, one pass (50%) and one duplicate.
+
 ## 4. Troubleshooting
 
 Empty filters return zero counts and null percentages. Invalid rows and duplicate IDs are reported rather than silently treated as pass. Reports and JSON files can contain input labels; keep authorized real reports local.
