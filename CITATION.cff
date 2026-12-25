@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite it using this metadata."
+title: "Shopfloor Insights"
+type: software
+authors:
+  - given-names: Fares
+    family-names: Al-Shubeilat
+repository-code: "https://github.com/faresnov/shopfloor-insights"
+url: "https://faresnov.com/open-source/shopfloor-app"
+license: MIT
+version: "1.0.1"
