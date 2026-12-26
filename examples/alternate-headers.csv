@@ -1,0 +1,4 @@
+Result,Station,Serial,Event,Recorded,Sku,"Fault, if any",Notes
+FAIL,DEMO-A,UNIT-1,TRY-1,2026-01-01T07:05:00Z,X,"F-1, generic",fictional
+PASS,DEMO-A,UNIT-1,TRY-2,2026-01-01T08:00:00Z,X,,fictional
+PASS,DEMO-B,UNIT-2,TRY-3,2026-01-01T19:20:00Z,Y,,fictional

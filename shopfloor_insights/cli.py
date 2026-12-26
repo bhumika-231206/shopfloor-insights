@@ -26,15 +26,59 @@ def generate(path, count=240, seed=42):
                                  unit_id=f"DEMO-{i//2:05d}" if i%11==0 else f"DEMO-U{i:05d}",
                                  outcome="FAIL" if bad else "PASS", fault=rng.choice(["F-A","F-B","F-C"]) if bad else ""))
 
-def read_records(path):
+def _mapped_columns(header, mapping):
+    if len(set(header)) != len(header):
+        raise ValueError("Duplicate column names")
+    if mapping is None:
+        missing = [field for field in FIELDS if field not in header]
+        if missing:
+            raise ValueError("CSV missing required columns: " + ", ".join(missing))
+        return dict(zip(FIELDS, FIELDS))
+    if not isinstance(mapping, dict):
+        raise ValueError("Column mapping must be a JSON object")
+    unknown = set(mapping) - set(FIELDS)
+    if unknown:
+        raise ValueError("Unknown fields: " + ", ".join(sorted(unknown)))
+    missing = [
+        field for field in FIELDS
+        if not isinstance(mapping.get(field), str) or not mapping[field]
+    ]
+    if missing:
+        raise ValueError("Assign a column for: " + ", ".join(missing))
+    if len(set(mapping.values())) != len(FIELDS):
+        raise ValueError("Each field must use a different CSV column")
+    for column in mapping.values():
+        if column not in header:
+            raise ValueError("CSV column not found: " + column)
+    return mapping
+
+
+def _unique_mapping(pairs):
+    mapping = {}
+    for field, column in pairs:
+        if field in mapping:
+            raise ValueError("Duplicate mapping field: " + field)
+        mapping[field] = column
+    return mapping
+
+
+def read_records(path, mapping=None):
+    """Read canonical records using optional field-to-header assignments."""
     unique, issues, valid = set(), Counter(), []
     with open(path, newline="", encoding="utf-8-sig") as stream:
-        reader = csv.DictReader(stream)
-        if not set(FIELDS).issubset(reader.fieldnames or []):
-            raise ValueError("CSV missing required columns: " + ", ".join(FIELDS))
-        for row in reader:
+        reader = csv.reader(stream, strict=True)
+        header = [column.strip() for column in next(reader, [])]
+        if not all(header):
+            raise ValueError("CSV contains an empty column name")
+        columns = _mapped_columns(header, mapping)
+        positions = {field: header.index(column) for field, column in columns.items()}
+        for values in reader:
+            if not values:  # Match DictReader's handling of blank lines.
+                continue
+            if len(values) != len(header):
+                raise ValueError(f"CSV row ending at line {reader.line_num} has {len(values)} columns; expected {len(header)}")
             try:
-                row = {k:(row[k] or "").strip() for k in FIELDS}
+                row = {field: values[index].strip() for field, index in positions.items()}
                 time = datetime.fromisoformat(row["timestamp"].replace("Z","+00:00"))
                 if time.tzinfo is None or row["outcome"] not in {"PASS","FAIL"} or not all(row[k] for k in ("attempt_id","line","unit_id","variant")):
                     raise ValueError
@@ -111,12 +155,21 @@ def main(argv=None):
     demo.add_argument("csv");demo.add_argument("--count",type=int,default=240);demo.add_argument("--seed",type=int,default=42)
     run=sub.add_parser("analyze");run.add_argument("csv");run.add_argument("--report");run.add_argument("--day-start",type=int,choices=range(24),default=7)
     run.add_argument("--line");run.add_argument("--variant");run.add_argument("--output",help="Write summary JSON to this path")
+    run.add_argument("--mapping", type=Path, help="JSON object mapping each required field to a CSV header")
     a=p.parse_args(argv)
     if a.command=="generate":
         if a.count<1: p.error("count must be positive")
         generate(a.csv,a.count,a.seed)
     else:
-        records,issues=read_records(a.csv)
+        try:
+            mapping = None
+            if a.mapping is not None:
+                mapping = json.loads(a.mapping.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_mapping)
+                if not isinstance(mapping, dict):
+                    raise ValueError("Column mapping must be a JSON object")
+            records,issues=read_records(a.csv, mapping)
+        except (OSError, ValueError, csv.Error) as error:
+            p.error(str(error))
         records=[r for r in records if (a.line is None or r["line"]==a.line) and (a.variant is None or r["variant"]==a.variant)]
         summary=analyze(records,issues,a.day_start)
         if a.report:render(summary,a.report)

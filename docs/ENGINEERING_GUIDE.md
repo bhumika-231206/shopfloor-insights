@@ -28,6 +28,19 @@ Open `report.html` and compare hourly activity to fault ranking. `summary.json` 
 
 CSV fields: attempt_id, timestamp, line, variant, unit_id, outcome, fault. All identifiers are strings. Timestamps require an offset (e.g. 2026-01-01T07:00:00Z). Outcomes must be PASS or FAIL. Missing failure labels become UNCLASSIFIED. Duplicate attempt IDs keep the first valid row; repeated attempts with distinct IDs are retained.
 
+### Python CLI column mapping
+
+Use `--mapping path/to/mapping.json` with the installed `shopfloor-insights analyze` command (or `python shopfloor.py analyze` from the checkout). The JSON object must assign every canonical CSV field to a distinct, existing header. Header names are case-sensitive after trimming surrounding whitespace. Duplicate headers, duplicate mapping keys, unknown or missing fields, empty assignments, malformed CSV and rows with too few or too many columns are rejected before reports are written. Extra named columns are allowed; canonical CSVs still work without a mapping.
+
+Try the fictional [alternate headers](../examples/alternate-headers.csv) and [mapping](../examples/alternate-mapping.json):
+
+```sh
+shopfloor-insights analyze examples/alternate-headers.csv --mapping examples/alternate-mapping.json --output summary.json
+```
+
+No changes to the browser mapping panel or the analytics metrics are needed.
+
+
 ## 3. Interpret the metrics
 
 Attempt pass rate = passed attempts / valid attempts. First-pass yield = units whose chronologically first recorded attempt passed / distinct units. Latest-pass yield uses the last recorded attempt. A tie is ordered by attempt_id. Unit identity is the unit_id, assumed globally unique; use a stable composite identifier if serials repeat across stations. Retested units have more than one recorded attempt. These describe the supplied observation window, not lifetime history or OEE. The line/variant breakdown counts attempts, not unique units.

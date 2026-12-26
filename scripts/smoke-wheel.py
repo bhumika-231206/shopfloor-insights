@@ -26,4 +26,15 @@ with tempfile.TemporaryDirectory() as tmp:
         assert found, "Console entry point unavailable"
         console = Path(found)
     assert subprocess.check_output([str(console), "--version"], cwd=cwd, text=True).strip().endswith(installed)
-print("Installed wheel, module entry point, console entry point and offline CSV/report smoke tests passed.")
+    # Use the installed command outside the checkout; mapping must ship with the wheel.
+    fields = ["attempt_id", "timestamp", "line", "variant", "unit_id", "outcome", "fault"]
+    headers = [f"Column {index}" for index in range(len(fields))]
+    source = cwd / "sample.csv"
+    lines = source.read_text(encoding="utf-8").splitlines()
+    alternate = cwd / "alternate.csv"
+    alternate.write_text(",".join(headers) + "\n" + "\n".join(lines[1:]) + "\n", encoding="utf-8")
+    mapping = cwd / "mapping.json"
+    mapping.write_text(json.dumps(dict(zip(fields, headers))), encoding="utf-8")
+    mapped = subprocess.check_output([str(console), "analyze", str(alternate), "--mapping", str(mapping)], cwd=cwd, text=True)
+    assert json.loads(mapped) == json.loads((cwd / "summary.json").read_text(encoding="utf-8"))
+print("Installed wheel, module entry point, console entry point, mapped CSV and offline CSV/report smoke tests passed.")
